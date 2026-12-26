@@ -11,8 +11,6 @@ import { motion } from 'motion/react';
 const routes = [
   { path: '/', name: 'Home' },
   { path: '/portfolio', name: 'Portfolio' },
-  { path: '/nft', name: 'Nft' },
-  { path: '/contact', name: 'Contact' },
   { path: '/links', name: 'Links' },
 ];
 

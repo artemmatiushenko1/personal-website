@@ -71,10 +71,8 @@ const Nft = ({ nfts }) => {
 };
 
 export const getStaticProps = async (context) => {
-  const nfts = await getFirestoreRecords('nfts');
-
   return {
-    props: { nfts },
+    notFound: true,
   };
 };
 

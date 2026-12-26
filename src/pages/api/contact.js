@@ -3,6 +3,9 @@ import { transporter } from 'src/config/nodemailder';
 const { NODEMAILER_USER } = process.env;
 
 export default async (req, res) => {
+  // Disabled while the /contact page is hidden
+  return res.status(404).json({ sent: false });
+
   if (req.method !== 'POST') return res.status(400).send('Bad Request');
 
   const { subject, email, message, fullName } = req.body;
