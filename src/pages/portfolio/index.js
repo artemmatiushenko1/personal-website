@@ -10,7 +10,7 @@ import Head from 'next/head';
 import { getFirestoreRecords } from 'lib/api';
 import { motion } from 'motion/react';
 import { pageVariants } from 'styles/animations/pageVariants';
-import { filterArtworks, sortByDate } from 'src/utils';
+import { filterArtworks, getImageKitUrl, sortByDate } from 'src/utils';
 
 const currentYear = new Date().getFullYear();
 
@@ -120,7 +120,11 @@ const Portfolio = ({ artworks }) => {
               return (
                 <Photo
                   key={id}
-                  src={imgUrl}
+                  src={getImageKitUrl(imgUrl, {
+                    width: 800,
+                    quality: 80,
+                    format: 'auto',
+                  })}
                   alt={name}
                   year={year}
                   onClick={() => setLightboxIndex(i)}
@@ -134,7 +138,7 @@ const Portfolio = ({ artworks }) => {
           index={lightboxIndex}
           close={() => setLightboxIndex(-1)}
           slides={filteredArtworks.map(({ imgUrl, name }) => ({
-            src: imgUrl,
+            src: getImageKitUrl(imgUrl, { quality: 90, format: 'auto' }),
             alt: name,
           }))}
         />

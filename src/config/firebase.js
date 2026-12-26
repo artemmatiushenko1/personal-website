@@ -1,5 +1,4 @@
 import * as firebase from 'firebase/app';
-import { getStorage } from '@firebase/storage';
 import { getFirestore } from 'firebase/firestore';
 
 const firebaseConfig = {
@@ -10,8 +9,8 @@ const firebaseConfig = {
   messagingSenderId: process.env.NEXT_PUBLIC_MESSAGING_SENDER_ID,
   appId: process.env.NEXT_PUBLIC_APP_ID,
   measurementId: process.env.NEXT_PUBLIC_MEASUREMENT_ID,
+  databaseURL: process.env.NEXT_PUBLIC_DATABASE_URL, 
 };
 
 export const app = firebase.initializeApp(firebaseConfig);
-export const storage = getStorage(app);
 export const db = getFirestore(app);
