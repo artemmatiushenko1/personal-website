@@ -1,3 +1,4 @@
+import { cx } from 'utils/cx';
 import { Placeholder } from 'components/placeholder';
 import NextImage from 'next/image';
 import { useState } from 'react';
@@ -17,9 +18,7 @@ const Image = ({ src, alt }) => {
         src={src}
         alt={alt}
         onLoad={onImgLoadHandler}
-        className={[styles.img, isLoaded ? styles.visible : '']
-          .filter(Boolean)
-          .join(' ')}
+        className={cx(styles.img, isLoaded && styles.visible)}
         fill
         sizes="(max-width: 768px) 50vw, 25vw"
         loading="lazy"

@@ -1,3 +1,4 @@
+import { cx } from 'utils/cx';
 import styles from './ScrollTopFab.module.css';
 import Arrow from 'public/icons/icon-arrow.svg';
 import { useEffect, useState } from 'react';
@@ -34,9 +35,7 @@ const Fab = () => {
   return (
     <button
       onClick={scrollToTop}
-      className={[styles.box, !ableScrollTop ? styles.hidden : '']
-        .filter(Boolean)
-        .join(' ')}
+      className={cx(styles.box, !ableScrollTop && styles.hidden)}
     >
       <Arrow className={styles.arrowIcon} />
     </button>

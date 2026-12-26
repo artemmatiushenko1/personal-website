@@ -1,3 +1,4 @@
+import { cx } from 'utils/cx';
 import styles from './RoundedButton.module.css';
 
 const RoundedButton = ({
@@ -8,13 +9,11 @@ const RoundedButton = ({
   type,
   disabled = false,
 }) => {
-  const classes = [styles.button, className].filter(Boolean).join(' ');
-
   return (
     <button
       disabled={disabled}
       onClick={onClick}
-      className={classes}
+      className={cx(styles.button, className)}
       type={type}
     >
       {icon}

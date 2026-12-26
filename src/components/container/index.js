@@ -1,8 +1,8 @@
+import { cx } from 'utils/cx';
 import styles from './Container.module.css';
 
 const Container = ({ children, className }) => {
-  const classes = [styles.container, className].filter(Boolean).join(' ');
-  return <div className={classes}>{children}</div>;
+  return <div className={cx(styles.container, className)}>{children}</div>;
 };
 
 export default Container;

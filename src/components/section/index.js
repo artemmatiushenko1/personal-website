@@ -1,9 +1,9 @@
+import { cx } from 'utils/cx';
 import styles from './Section.module.css';
 
 export const Section = ({ children, className, id }) => {
-  const classes = [styles.section, className].filter(Boolean).join(' ');
   return (
-    <section id={id} className={classes}>
+    <section id={id} className={cx(styles.section, className)}>
       {children}
     </section>
   );

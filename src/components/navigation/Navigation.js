@@ -1,3 +1,4 @@
+import { cx } from 'utils/cx';
 import styles from './Navigation.module.css';
 import LogoSvg from 'public/icons/logo.svg';
 import { HamburgerButton } from 'components/humburger-button';
@@ -54,12 +55,10 @@ const Navigation = () => {
             {routes.map(({ path, name }) => (
               <li
                 key={name}
-                className={[
+                className={cx(
                   styles.listItem,
-                  selectedPage === path ? styles.selected : '',
-                ]
-                  .filter(Boolean)
-                  .join(' ')}
+                  selectedPage === path && styles.selected
+                )}
                 onClick={() => {
                   onNavItemSelected(path);
                 }}
