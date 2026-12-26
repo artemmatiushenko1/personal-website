@@ -38,7 +38,7 @@ export const ExploreButton = styled(RoundedButton)`
   align-self: center;
   margin-top: 40px;
 
-  :hover {
+  &:hover {
     svg {
       transform-origin: center;
       transform: rotate(360deg);

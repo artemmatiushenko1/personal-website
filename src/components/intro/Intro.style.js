@@ -3,7 +3,7 @@ import styled, { keyframes } from 'styled-components';
 import { RoundedButton } from 'components/rounded-button';
 import Image from 'next/image';
 import { Section as BaseSection } from 'components/section';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 
 export const Section = styled(BaseSection)`
   height: 100vh;
@@ -128,7 +128,7 @@ export const AboutButton = styled(RoundedButton)`
   align-items: center;
   justify-content: center;
 
-  :hover {
+  &:hover {
     background-color: #fff;
     transition: background-color 0.5s;
 

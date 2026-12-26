@@ -1,25 +1,24 @@
 import { Placeholder } from 'components/placeholder';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import * as S from './Image.style';
 
 const Image = ({ src, alt }) => {
-  const placeholderRef = useRef();
   const [isLoaded, setIsLoaded] = useState(false);
 
-  const onImgLoadHandler = (e) => {
+  const onImgLoadHandler = () => {
     setIsLoaded(true);
-    placeholderRef.current.remove();
   };
 
   return (
     <>
-      <Placeholder ref={placeholderRef} />
+      {!isLoaded && <Placeholder />}
       <S.Img
         src={src}
         alt={alt}
-        onLoadingComplete={onImgLoadHandler}
-        className={isLoaded ? 'visible' : null}
-        layout="fill"
+        onLoad={onImgLoadHandler}
+        className={isLoaded ? 'visible' : undefined}
+        fill
+        sizes="(max-width: 768px) 50vw, 25vw"
         loading="lazy"
         quality={100}
         unoptimized={true}

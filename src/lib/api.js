@@ -13,7 +13,8 @@ export const getFirestoreRecords = async (collectionName) => {
 
     return records;
   } catch (err) {
-    return err.message;
+    console.error(`Failed to fetch Firestore collection "${collectionName}":`, err.message);
+    return [];
   }
 };
 
@@ -29,6 +30,7 @@ export const sendEmail = async (emailData) => {
 
     return sent;
   } catch (err) {
-    return err.message;
+    console.error('Failed to send email:', err.message);
+    return false;
   }
 };

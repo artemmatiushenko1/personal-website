@@ -60,12 +60,12 @@ export const ButtonResetFilter = styled.div`
     transition: 0.5s ease;
   }
 
-  :hover {
+  &:hover {
     background-color: ${({ theme }) => rgba(theme.palette.common.white, 0.9)};
     transform: translateY(1px);
   }
 
-  :hover svg {
+  &:hover svg {
     transform: rotate(-360deg);
   }
 `;

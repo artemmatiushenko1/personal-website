@@ -1,5 +1,4 @@
 import styled from 'styled-components';
-import { motion } from 'framer-motion';
 
 export const Box = styled.div`
   width: 46px;
@@ -37,27 +36,27 @@ export const Line = styled.span`
 `;
 
 export const LineTop = styled(Line)`
-  top: ${({ isActive }) => (isActive ? '50%' : '13px')};
-  transform: ${({ isActive }) =>
-    isActive ? 'translateY(-50%) rotate(45deg)' : null};
+  top: ${({ $isActive }) => ($isActive ? '50%' : '13px')};
+  transform: ${({ $isActive }) =>
+    $isActive ? 'translateY(-50%) rotate(45deg)' : null};
 
   @media (max-width: ${({ theme }) => theme.breakpoints.small}) {
-    top: ${({ isActive }) => (isActive ? '50%' : '11px')};
+    top: ${({ $isActive }) => ($isActive ? '50%' : '11px')};
   }
 `;
 
 export const LineMiddle = styled(Line)`
   left: 0;
-  left: ${({ isActive }) => (isActive ? '-100%' : '0')};
-  opacity: ${({ isActive }) => (isActive ? '0' : '1')};
+  left: ${({ $isActive }) => ($isActive ? '-100%' : '0')};
+  opacity: ${({ $isActive }) => ($isActive ? '0' : '1')};
 `;
 
 export const LineBottom = styled(Line)`
-  bottom: ${({ isActive }) => (isActive ? '50%' : '13px')};
-  transform: ${({ isActive }) =>
-    isActive ? 'translateY(50%) rotate(-45deg)' : null};
+  bottom: ${({ $isActive }) => ($isActive ? '50%' : '13px')};
+  transform: ${({ $isActive }) =>
+    $isActive ? 'translateY(50%) rotate(-45deg)' : null};
 
   @media (max-width: ${({ theme }) => theme.breakpoints.small}) {
-    bottom: ${({ isActive }) => (isActive ? '50%' : '11px')};
+    bottom: ${({ $isActive }) => ($isActive ? '50%' : '11px')};
   }
 `;

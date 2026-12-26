@@ -6,7 +6,7 @@ import { Input } from 'components/input';
 import { sendEmail } from 'lib/api';
 import { useState } from 'react';
 import { useEffect } from 'react';
-import { motion, useAnimationControls } from 'framer-motion';
+import { motion, useAnimationControls } from 'motion/react';
 
 const SendButtonText = {
   Initial: 'Send',

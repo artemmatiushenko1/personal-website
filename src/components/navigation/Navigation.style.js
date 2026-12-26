@@ -73,21 +73,21 @@ export const ListItem = styled.li`
     z-index: 10;
     text-decoration: none;
 
-    :link,
-    :visited {
+    &:link,
+    &:visited {
       color: #fff;
     }
 
     @media (max-width: ${({ theme }) => theme.breakpoints.medium}) {
       padding: 10px;
 
-      :link,
-      :visited:not(.active) {
+      &:link,
+      &:visited:not(.active) {
         color: #fff;
       }
 
       &.active:link,
-      :visited {
+      &.active:visited {
         color: #202020;
         background-color: #fff;
       }
@@ -111,7 +111,7 @@ export const ListItem = styled.li`
     }
   }
 
-  ::after {
+  &::after {
     content: '';
     position: absolute;
     background-color: ${({ theme }) => theme.palette.common.white};
@@ -127,8 +127,8 @@ export const ListItem = styled.li`
     }
   }
 
-  :hover:not(.selected) {
-    ::after {
+  &:hover:not(.selected) {
+    &::after {
       width: 100%;
 
       @media (max-width: ${({ theme }) => theme.breakpoints.medium}) {
@@ -145,7 +145,7 @@ export const Nav = styled.nav`
     position: fixed;
     height: 100vh;
     width: 60vw;
-    right: ${({ isVisible }) => (isVisible ? '0' : '-100%')};
+    right: ${({ $isVisible }) => ($isVisible ? '0' : '-100%')};
     top: 0;
     background-color: ${({ theme }) => rgba(theme.palette.primary.main, 0.7)};
     backdrop-filter: blur(20px);

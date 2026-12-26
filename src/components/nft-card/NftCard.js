@@ -30,7 +30,7 @@ const NftCard = ({
         <S.Price>
           <EthIcon width="24px" height="24px" /> <span>{price} ETH</span>
         </S.Price>
-        <S.State sold={sold}>{sold ? 'Sold' : 'Available'}</S.State>
+        <S.State $sold={sold}>{sold ? 'Sold' : 'Available'}</S.State>
       </S.Details>
       <S.Divider />
       <S.MarketplaceDetails>

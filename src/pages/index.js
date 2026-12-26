@@ -1,7 +1,7 @@
 import { Intro } from 'components/intro';
 import { About } from 'components/about';
 import Head from 'next/head';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 
 const Home = () => {
   return (

@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import * as S from 'src/styles/pages/Portfolio.style';
 import Container from 'components/container';
-import { SRLWrapper } from 'simple-react-lightbox';
+import Lightbox from 'yet-another-react-lightbox';
 import { Photo } from 'components/photo';
 import RestoreIcon from 'public/icons/icon-restore.svg';
 import { Select } from 'components/select';
 import Head from 'next/head';
 import { getFirestoreRecords } from 'lib/api';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { pageVariants } from 'styles/animations/pageVariants';
 import { filterArtworks, sortByDate } from 'src/utils';
 
@@ -15,16 +15,6 @@ const currentYear = new Date().getFullYear();
 
 const metadata = {
   description: `Gallery of photo artworks created during 2018 and ${currentYear} years by Artem Matiushenko`,
-};
-
-const SRLOptions = {
-  caption: {
-    showCaption: false,
-  },
-  buttons: {
-    showAutoplayButton: false,
-    showDownloadButton: false,
-  },
 };
 
 const categoriesOptions = [
@@ -47,6 +37,7 @@ const Portfolio = ({ artworks }) => {
   const [category, setCategory] = useState(null);
   const [year, setYear] = useState(null);
   const [filtersTouched, setFiltersTouched] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState(-1);
 
   useEffect(() => {
     const filter = filterArtworks(
@@ -101,33 +92,48 @@ const Portfolio = ({ artworks }) => {
       </Head>
       <S.Section>
         <Container>
-          <SRLWrapper options={SRLOptions}>
-            <S.SelectsWrapper>
-              <Select
-                options={yearOptions}
-                placeholder="Year"
-                value={year}
-                onChange={onYearChangeHandler}
-                instanceId="year-select"
-              />
-              <Select
-                options={categoriesOptions}
-                placeholder="Type"
-                value={category}
-                onChange={onCategoryChangeHandler}
-                instanceId="type-select"
-              />
-              <S.ButtonResetFilter onClick={onResetFilterClickHandler}>
-                <RestoreIcon />
-              </S.ButtonResetFilter>
-            </S.SelectsWrapper>
-            <S.Grid>
-              {filteredArtworks.map(({ imgUrl, id, year, name }, i) => {
-                return <Photo key={id} src={imgUrl} alt={name} year={year} />;
-              })}
-            </S.Grid>
-          </SRLWrapper>
+          <S.SelectsWrapper>
+            <Select
+              options={yearOptions}
+              placeholder="Year"
+              value={year}
+              onChange={onYearChangeHandler}
+              instanceId="year-select"
+            />
+            <Select
+              options={categoriesOptions}
+              placeholder="Type"
+              value={category}
+              onChange={onCategoryChangeHandler}
+              instanceId="type-select"
+            />
+            <S.ButtonResetFilter onClick={onResetFilterClickHandler}>
+              <RestoreIcon />
+            </S.ButtonResetFilter>
+          </S.SelectsWrapper>
+          <S.Grid>
+            {filteredArtworks.map(({ imgUrl, id, year, name }, i) => {
+              return (
+                <Photo
+                  key={id}
+                  src={imgUrl}
+                  alt={name}
+                  year={year}
+                  onClick={() => setLightboxIndex(i)}
+                />
+              );
+            })}
+          </S.Grid>
         </Container>
+        <Lightbox
+          open={lightboxIndex >= 0}
+          index={lightboxIndex}
+          close={() => setLightboxIndex(-1)}
+          slides={filteredArtworks.map(({ imgUrl, name }) => ({
+            src: imgUrl,
+            alt: name,
+          }))}
+        />
         {filtersTouched && filteredArtworks.length === 0 ? (
           <S.FilterMessage>Nothing was found 🙃</S.FilterMessage>
         ) : null}

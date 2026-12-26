@@ -14,16 +14,15 @@ const NavLink = ({
   const isActive = exact ? pathname === href : pathname.startsWith(href);
 
   return (
-    <Link href={href} className={className}>
-      <S.Button
-        onClick={onClick}
-        className={isActive ? 'active' : null}
-        href={href}
-        title={title}
-      >
-        {children}
-      </S.Button>
-    </Link>
+    <S.Button
+      as={Link}
+      href={href}
+      onClick={onClick}
+      className={[className, isActive ? 'active' : ''].filter(Boolean).join(' ') || undefined}
+      title={title}
+    >
+      {children}
+    </S.Button>
   );
 };
 

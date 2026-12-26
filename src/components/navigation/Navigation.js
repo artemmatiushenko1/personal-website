@@ -6,7 +6,7 @@ import NavLink from 'components/nav-link/NavLink';
 import useMediaQuery from 'src/hooks/useMediaQuery';
 import { useRouter } from 'next/router';
 import { useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 
 const routes = [
   { path: '/', name: 'Home' },
@@ -52,7 +52,7 @@ const Navigation = () => {
         {isTablet ? (
           <HamburgerButton isActive={isNavVisible} onClick={toggleHav} />
         ) : null}
-        <S.Nav isVisible={isNavVisible}>
+        <S.Nav $isVisible={isNavVisible}>
           <S.LinksList>
             {routes.map(({ path, name }) => (
               <S.ListItem

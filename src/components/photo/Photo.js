@@ -1,9 +1,9 @@
 import * as S from './Photo.style';
 import { Image } from 'components/image';
 
-const Photo = ({ src, alt, year }) => {
+const Photo = ({ src, alt, year, onClick }) => {
   return (
-    <S.ImgContainer>
+    <S.ImgContainer onClick={onClick}>
       <S.Overlay>
         <div>{year}</div>
       </S.Overlay>

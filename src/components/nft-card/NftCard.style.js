@@ -11,7 +11,7 @@ export const NftCard = styled.div`
   row-gap: 15px;
   transition: transform 0.2s ease;
 
-  :hover {
+  &:hover {
     transform: translateY(-4px);
   }
 `;
@@ -34,7 +34,7 @@ export const Price = styled.div`
 `;
 
 export const State = styled.div`
-  color: ${({ sold }) => (sold ? '#fff' : '#2ecc71')};
+  color: ${({ $sold }) => ($sold ? '#fff' : '#2ecc71')};
 `;
 
 export const Desc = styled.p`
@@ -85,17 +85,17 @@ export const ViewNFTButton = styled.a`
   line-height: 16px;
   transition: 0.2s ease;
 
-  :link,
-  :visited {
+  &:link,
+  &:visited {
     color: ${({ theme }) => theme.palette.primary.main};
   }
 
-  :hover {
+  &:hover {
     background-color: ${({ theme }) => theme.palette.common.black};
     color: ${({ theme }) => theme.palette.common.white};
   }
 
-  :active {
+  &:active {
     transform: translateY(4px);
   }
 `;

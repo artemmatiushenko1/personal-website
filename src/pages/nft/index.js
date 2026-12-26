@@ -3,7 +3,7 @@ import Container from 'components/container';
 import { NftCard } from 'components/nft-card';
 import Head from 'next/head';
 import { getFirestoreRecords } from 'lib/api';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { pageVariants } from 'styles/animations/pageVariants';
 
 const metadata = {

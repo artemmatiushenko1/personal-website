@@ -7,7 +7,7 @@ import logoFilterGrade from 'public/images/logo-fg.png';
 import logoTwitter from 'public/images/logo-twitter.png';
 import LinkBox from 'components/link-box/LinkBox';
 import Head from 'next/head';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { pageVariants } from 'styles/animations/pageVariants';
 
 const metadata = {

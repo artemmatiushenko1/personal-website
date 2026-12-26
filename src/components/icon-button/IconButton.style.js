@@ -19,7 +19,7 @@ export const Button = styled.a`
     transition: transform 0.2s ease-in;
   }
 
-  :hover {
+  &:hover {
     background: ${({ theme }) => rgba(theme.palette.common.white, 0.35)};
     backdrop-filter: blur(10px);
 

@@ -1,6 +1,6 @@
 import { ContactForm } from 'components/contact-form';
 import Container from 'components/container';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import Head from 'next/head';
 import * as S from 'src/styles/pages/Contact.style';
 import { pageVariants } from 'styles/animations/pageVariants';

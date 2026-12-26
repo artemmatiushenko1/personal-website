@@ -34,7 +34,7 @@ export const SendButton = styled(RoundedButton)`
     margin-left: 17px;
   }
 
-  :hover:not([disabled]) {
+  &:hover:not([disabled]) {
     background-color: ${({ theme }) => theme.palette.primary.main};
     color: ${({ theme }) => theme.palette.common.white};
     stroke: ${({ theme }) => theme.palette.common.white};

@@ -4,9 +4,9 @@ const HamburgerButton = ({ onClick, isActive }) => {
   return (
     <S.Box onClick={onClick}>
       <div>
-        <S.LineTop isActive={isActive} />
-        <S.LineMiddle isActive={isActive} />
-        <S.LineBottom isActive={isActive} />
+        <S.LineTop $isActive={isActive} />
+        <S.LineMiddle $isActive={isActive} />
+        <S.LineBottom $isActive={isActive} />
       </div>
     </S.Box>
   );

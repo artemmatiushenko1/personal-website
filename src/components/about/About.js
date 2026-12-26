@@ -2,7 +2,7 @@ import Container from 'components/container';
 import * as S from './About.style';
 import ExploreIcon from 'public/icons/icon-compass.svg';
 import { useRouter } from 'next/router';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { getAge } from 'utils/getAge';
 
 const About = () => {

@@ -4,7 +4,7 @@ import InstagramIcon from 'public/icons/icon-instagram.svg';
 import TikTokIcon from 'public/icons/icon-tiktok.svg';
 import YouTubeIcon from 'public/icons/icon-youtube.svg';
 import * as S from './Socials.style';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 
 const LINKS = [
   {

@@ -1,6 +1,6 @@
 import * as S from './Intro.style';
 import MouseIcon from 'public/icons/icon-mouse.svg';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 
 const Intro = () => {
   const onMoreButtonClickHandler = () => {

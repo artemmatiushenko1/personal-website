@@ -5,17 +5,15 @@ const useMediaQuery = (query) => {
 
   useEffect(() => {
     const media = window.matchMedia(query);
-    if (media.matches) {
-      setMatches(media.matches);
-    }
+    setMatches(media.matches);
 
     const onChange = (e) => {
       setMatches(e.matches);
     };
 
-    media.onchange = onChange;
+    media.addEventListener('change', onChange);
 
-    return media.removeEventListener('change', onChange);
+    return () => media.removeEventListener('change', onChange);
   }, [query]);
 
   return matches;

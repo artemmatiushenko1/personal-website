@@ -40,7 +40,7 @@ export const ImgContainer = styled.div`
     height: 60vw;
   }
 
-  :hover {
+  &:hover {
     transform: translateY(-4px);
 
     ${Overlay} {

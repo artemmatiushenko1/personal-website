@@ -9,7 +9,7 @@ export const Box = styled.div`
   padding: 10px;
   transition: transform 0.2s ease;
 
-  :hover {
+  &:hover {
     transform: translateY(-2px);
   }
 `;

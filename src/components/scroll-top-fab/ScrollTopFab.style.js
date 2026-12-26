@@ -26,7 +26,7 @@ export const Box = styled.button`
   opacity: 1;
   transition: 0.2s ease;
 
-  :hover {
+  &:hover {
     backdrop-filter: blur(20px);
     background-color: ${({ theme }) => rgba(theme.palette.common.white, 0.1)};
   }

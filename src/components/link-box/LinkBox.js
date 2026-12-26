@@ -4,7 +4,7 @@ const LinkBox = ({ title, desc, img, url }) => {
   return (
     <S.Box>
       <S.Link href={url} target="_blank">
-        <S.Img src={img} alt={title} quality={100} />
+        <S.Img src={img} alt={title} width={43} height={43} quality={100} />
         <div>
           <S.Title>{title}</S.Title>
           <S.Desc>{desc}</S.Desc>
