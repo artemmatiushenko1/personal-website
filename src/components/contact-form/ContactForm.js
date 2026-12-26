@@ -1,4 +1,5 @@
-import * as S from './ContactForm.style';
+import styles from './ContactForm.module.css';
+import { RoundedButton } from 'components/rounded-button';
 import SendIcon from 'public/icons/icon-send.svg';
 import { useFormik } from 'formik';
 import validationSchema from './validationSchema';
@@ -88,7 +89,7 @@ const ContactForm = () => {
   });
 
   return (
-    <S.Form onSubmit={handleSubmit}>
+    <form className={styles.form} onSubmit={handleSubmit}>
       <Input
         id="input-full-name"
         label="Full name"
@@ -135,8 +136,9 @@ const ContactForm = () => {
         error={touched.message && Boolean(errors.message)}
         helperText={touched.message && errors.message}
       />
-      <S.Wrapper>
-        <S.SendButton
+      <div className={styles.wrapper}>
+        <RoundedButton
+          className={styles.sendButton}
           disabled={isSending}
           type="submit"
           icon={
@@ -156,9 +158,9 @@ const ContactForm = () => {
           >
             {sendButtonText}
           </motion.div>
-        </S.SendButton>
-      </S.Wrapper>
-    </S.Form>
+        </RoundedButton>
+      </div>
+    </form>
   );
 };
 

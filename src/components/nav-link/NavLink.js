@@ -1,4 +1,4 @@
-import * as S from './NavLink.style';
+import styles from './NavLink.module.css';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 
@@ -12,17 +12,14 @@ const NavLink = ({
 }) => {
   const { pathname } = useRouter();
   const isActive = exact ? pathname === href : pathname.startsWith(href);
+  const classes = [styles.button, className, isActive ? 'active' : '']
+    .filter(Boolean)
+    .join(' ');
 
   return (
-    <S.Button
-      as={Link}
-      href={href}
-      onClick={onClick}
-      className={[className, isActive ? 'active' : ''].filter(Boolean).join(' ') || undefined}
-      title={title}
-    >
+    <Link href={href} onClick={onClick} className={classes} title={title}>
       {children}
-    </S.Button>
+    </Link>
   );
 };
 

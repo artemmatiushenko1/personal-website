@@ -1,0 +1,6 @@
+@layer primitives {
+  .section {
+    min-height: 100dvh;
+    background-color: var(--color-primary);
+  }
+}

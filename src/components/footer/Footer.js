@@ -1,7 +1,11 @@
-import * as S from './Footer.style';
+import styles from './Footer.module.css';
 
 const Footer = () => {
-  return <S.Footer>© 2022 Artem Matiushenko. All rights reserved</S.Footer>;
+  return (
+    <footer className={styles.footer}>
+      © 2022 Artem Matiushenko. All rights reserved
+    </footer>
+  );
 };
 
 export default Footer;

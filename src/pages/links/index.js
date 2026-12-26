@@ -1,5 +1,6 @@
 import Container from 'components/container';
-import * as S from 'src/styles/pages/Links.style';
+import styles from 'src/styles/pages/Links.module.css';
+import { Section } from 'components/section';
 import logoFoundation from 'public/images/logo-foundation.png';
 import logoInstagram from 'public/images/logo-instagram.png';
 import logoYouTube from 'public/images/logo-youtube.png';
@@ -73,9 +74,9 @@ const Links = () => {
           content="https://www.artem-matiushenko.com/links"
         />
       </Head>
-      <S.Section>
+      <Section className={styles.section}>
         <Container>
-          <S.Grid>
+          <div className={styles.grid}>
             {links.map(({ title, desc, url, img }) => {
               return (
                 <LinkBox
@@ -87,9 +88,9 @@ const Links = () => {
                 />
               );
             })}
-          </S.Grid>
+          </div>
         </Container>
-      </S.Section>
+      </Section>
     </motion.div>
   );
 };

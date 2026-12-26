@@ -1,0 +1,113 @@
+.nftCard {
+  background-color: rgb(255 255 255 / 0.05);
+  border-radius: 5px;
+  padding: 15px;
+  max-width: 300px;
+  display: flex;
+  flex-direction: column;
+  row-gap: 15px;
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+  }
+}
+
+.imgContainer {
+  width: 100%;
+  height: 270px;
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+}
+
+.price {
+  display: flex;
+  align-items: center;
+
+  & svg path {
+    fill: var(--color-white);
+  }
+}
+
+.state {
+  color: #2ecc71;
+
+  &[data-sold='true'] {
+    color: var(--color-white);
+  }
+}
+
+.desc {
+  font-size: 14px;
+  color: rgb(255 255 255 / 0.5);
+}
+
+.details {
+  display: flex;
+  justify-content: space-between;
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background-color: rgb(255 255 255 / 0.1);
+  border-radius: 10px;
+}
+
+.marketplaceDetails {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.platform {
+  display: flex;
+  align-items: center;
+  column-gap: 10px;
+
+  & p {
+    font-size: 13px;
+  }
+}
+
+.viewNftButton {
+  background-color: var(--color-white);
+  backdrop-filter: blur(15px);
+  border-radius: 200px;
+  border: none;
+  font-family: var(--font-primary);
+  display: flex;
+  align-items: center;
+  padding: 8px 20px;
+  cursor: pointer;
+  font-size: 12px;
+  text-decoration: none;
+  line-height: 16px;
+  transition: 0.2s ease;
+
+  &:link,
+  &:visited {
+    color: var(--color-primary);
+  }
+
+  &:hover {
+    background-color: var(--color-black);
+    color: var(--color-white);
+  }
+
+  &:active {
+    transform: translateY(4px);
+  }
+}
+
+.titleWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.edition {
+  color: rgb(255 255 255 / 0.5);
+  font-size: 13px;
+}

@@ -1,0 +1,6 @@
+@layer primitives {
+  .container {
+    max-width: 1268px;
+    margin: 0 auto;
+  }
+}

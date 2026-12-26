@@ -1,0 +1,21 @@
+.section {
+  padding: 120px 20px 0 20px;
+
+  @media (max-width: 700px) {
+    padding: 80px 10px 0 10px;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 60px;
+  height: 100%;
+  align-content: center;
+  justify-content: center;
+  align-items: center;
+
+  @media (max-width: 1045px) {
+    gap: 30px;
+  }
+}

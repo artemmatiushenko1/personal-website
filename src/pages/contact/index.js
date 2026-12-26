@@ -2,7 +2,8 @@ import { ContactForm } from 'components/contact-form';
 import Container from 'components/container';
 import { motion } from 'motion/react';
 import Head from 'next/head';
-import * as S from 'src/styles/pages/Contact.style';
+import styles from 'src/styles/pages/Contact.module.css';
+import { Section } from 'components/section';
 import { pageVariants } from 'styles/animations/pageVariants';
 
 const metadata = {
@@ -38,20 +39,20 @@ const Contact = () => {
           content="https://www.artem-matiushenko.com/contact"
         />
       </Head>
-      <S.Section>
-        <Container>
-          <S.Text>
-            <S.Title>Contact me</S.Title>
+      <Section className={styles.section}>
+        <Container className={styles.container}>
+          <div className={styles.text}>
+            <h2 className={styles.title}>Contact me</h2>
             <p>
               If you need to discuss something with me or you want to purpose
               any collaboration you can reach me out directly using my email or
               by this form.
             </p>
-            <S.Email>📧 artom.matyushenko@gmail.com</S.Email>
-          </S.Text>
+            <p className={styles.email}>📧 artom.matyushenko@gmail.com</p>
+          </div>
           <ContactForm />
         </Container>
-      </S.Section>
+      </Section>
     </motion.div>
   );
 };

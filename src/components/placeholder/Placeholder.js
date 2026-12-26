@@ -1,11 +1,11 @@
-import * as S from './Placeholder.style';
+import styles from './Placeholder.module.css';
 import { Spinner } from 'components/spinner';
 
 const Placeholder = () => {
   return (
-    <S.PlaceholderContainer>
+    <div className={styles.placeholderContainer}>
       <Spinner />
-    </S.PlaceholderContainer>
+    </div>
   );
 };
 

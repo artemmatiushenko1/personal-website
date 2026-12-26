@@ -2,9 +2,6 @@
 module.exports = {
   reactStrictMode: true,
   transpilePackages: ['react-loader-spinner'],
-  compiler: {
-    styledComponents: true,
-  },
   images: {
     remotePatterns: [
       {

@@ -1,0 +1,49 @@
+.section {
+  padding: 95px 0 0 0;
+  min-height: initial;
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.text {
+  color: var(--color-primary-contrast);
+  font-size: 16px;
+  max-width: 900px;
+  padding: 0px 80px;
+  margin: 0 auto;
+
+  @media (max-width: 700px) {
+    padding: 0px 20px;
+  }
+
+  & span {
+    display: block;
+    text-align: center;
+  }
+}
+
+.exploreButton {
+  font-size: 16px;
+  background-color: var(--color-white);
+  color: var(--color-black);
+  align-self: center;
+  margin-top: 40px;
+
+  & svg {
+    transition: 0.8s ease;
+  }
+
+  &:hover svg {
+    transform-origin: center;
+    transform: rotate(360deg);
+  }
+}
+
+.buttonBox {
+  display: flex;
+  justify-content: center;
+}

@@ -1,8 +1,8 @@
-import styled from 'styled-components';
+import styles from './Container.module.css';
 
-const Container = styled.div`
-  max-width: 1268px;
-  margin: 0 auto;
-`;
+const Container = ({ children, className }) => {
+  const classes = [styles.container, className].filter(Boolean).join(' ');
+  return <div className={classes}>{children}</div>;
+};
 
 export default Container;

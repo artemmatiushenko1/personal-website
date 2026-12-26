@@ -1,7 +1,4 @@
-import styled from 'styled-components';
-import Image from 'next/image';
-
-export const Img = styled(Image)`
+.img {
   width: 100%;
   height: 100%;
   margin: 0 auto;
@@ -13,4 +10,4 @@ export const Img = styled(Image)`
   &.visible {
     opacity: 1;
   }
-`;
+}

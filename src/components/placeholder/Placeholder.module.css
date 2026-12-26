@@ -1,7 +1,4 @@
-import styled from 'styled-components';
-import { rgba } from 'polished';
-
-export const PlaceholderContainer = styled.div`
+.placeholderContainer {
   position: absolute;
   top: 0;
   left: 0;
@@ -11,10 +8,10 @@ export const PlaceholderContainer = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: ${({ theme }) => rgba(theme.palette.common.white, 0.1)};
+  background-color: rgb(255 255 255 / 0.1);
   border-radius: 5px;
 
-  @media (max-width: ${({ theme }) => theme.breakpoints.small}) {
+  @media (max-width: 700px) {
     & > div {
       width: 40px;
       height: 40px;
@@ -25,4 +22,4 @@ export const PlaceholderContainer = styled.div`
       height: 30px;
     }
   }
-`;
+}

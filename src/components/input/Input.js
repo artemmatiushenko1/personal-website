@@ -1,4 +1,4 @@
-import * as S from './Input.style';
+import styles from './Input.module.css';
 
 const Input = ({
   value = '',
@@ -15,14 +15,20 @@ const Input = ({
 }) => {
   return (
     <div>
-      <S.LabelsWrapper>
-        <S.Label htmlFor={id}>{label}</S.Label>
-        {error && <S.HelpreText htmlFor={id}>{helperText}</S.HelpreText>}
-      </S.LabelsWrapper>
+      <div className={styles.labelsWrapper}>
+        <label className={styles.label} htmlFor={id}>
+          {label}
+        </label>
+        {error && (
+          <label className={styles.helperText} htmlFor={id}>
+            {helperText}
+          </label>
+        )}
+      </div>
       {isTextArea ? (
-        <S.TextArea
+        <textarea
+          className={styles.textArea}
           id={id}
-          type={type}
           name={name}
           placeholder={placeholder}
           value={value}
@@ -30,7 +36,8 @@ const Input = ({
           onBlur={onBlur}
         />
       ) : (
-        <S.Input
+        <input
+          className={styles.input}
           id={id}
           type={type}
           name={name}

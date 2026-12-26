@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import * as S from 'src/styles/pages/Portfolio.style';
+import styles from 'src/styles/pages/Portfolio.module.css';
+import { Section } from 'components/section';
 import Container from 'components/container';
 import Lightbox from 'yet-another-react-lightbox';
 import { Photo } from 'components/photo';
@@ -90,9 +91,9 @@ const Portfolio = ({ artworks }) => {
           content="https://www.artem-matiushenko.com/portfolio"
         />
       </Head>
-      <S.Section>
+      <Section className={styles.section}>
         <Container>
-          <S.SelectsWrapper>
+          <div className={styles.selectsWrapper}>
             <Select
               options={yearOptions}
               placeholder="Year"
@@ -107,11 +108,14 @@ const Portfolio = ({ artworks }) => {
               onChange={onCategoryChangeHandler}
               instanceId="type-select"
             />
-            <S.ButtonResetFilter onClick={onResetFilterClickHandler}>
+            <div
+              className={styles.buttonResetFilter}
+              onClick={onResetFilterClickHandler}
+            >
               <RestoreIcon />
-            </S.ButtonResetFilter>
-          </S.SelectsWrapper>
-          <S.Grid>
+            </div>
+          </div>
+          <div className={styles.grid}>
             {filteredArtworks.map(({ imgUrl, id, year, name }, i) => {
               return (
                 <Photo
@@ -123,7 +127,7 @@ const Portfolio = ({ artworks }) => {
                 />
               );
             })}
-          </S.Grid>
+          </div>
         </Container>
         <Lightbox
           open={lightboxIndex >= 0}
@@ -135,9 +139,9 @@ const Portfolio = ({ artworks }) => {
           }))}
         />
         {filtersTouched && filteredArtworks.length === 0 ? (
-          <S.FilterMessage>Nothing was found 🙃</S.FilterMessage>
+          <div className={styles.filterMessage}>Nothing was found 🙃</div>
         ) : null}
-      </S.Section>
+      </Section>
     </motion.div>
   );
 };

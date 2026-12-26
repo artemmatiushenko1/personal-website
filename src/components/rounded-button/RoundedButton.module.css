@@ -1,0 +1,34 @@
+@layer primitives {
+  .button {
+    background-color: rgb(255 255 255 / 0.3);
+    backdrop-filter: blur(15px);
+    border-radius: 200px;
+    border: none;
+    font-family: var(--font-primary);
+    color: var(--color-white);
+    display: flex;
+    align-items: center;
+    padding: 11.5px 23px;
+    font-size: 14px;
+    line-height: 16px;
+    transition:
+      transform 0.2s ease,
+      opacity 0.2s ease;
+
+    & svg {
+      margin-right: 17px;
+      width: 24px;
+      height: auto;
+    }
+
+    &:not(:disabled) {
+      cursor: pointer;
+    }
+
+    &:disabled {
+      opacity: 0.9;
+      color: var(--color-gray-500);
+      stroke: var(--color-gray-500);
+    }
+  }
+}

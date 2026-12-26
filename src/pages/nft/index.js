@@ -1,4 +1,5 @@
-import * as S from 'src/styles/pages/Nft.style';
+import styles from 'src/styles/pages/Nft.module.css';
+import { Section } from 'components/section';
 import Container from 'components/container';
 import { NftCard } from 'components/nft-card';
 import Head from 'next/head';
@@ -36,8 +37,8 @@ const Nft = ({ nfts }) => {
           content="https://www.artem-matiushenko.com/nft"
         />
       </Head>
-      <S.Section>
-        <Container>
+      <Section className={styles.section}>
+        <Container className={styles.container}>
           {nfts.map(
             ({
               title,
@@ -65,7 +66,7 @@ const Nft = ({ nfts }) => {
             }
           )}
         </Container>
-      </S.Section>
+      </Section>
     </motion.div>
   );
 };

@@ -1,4 +1,5 @@
-import * as S from './ScrollTopFab.style';
+import styles from './ScrollTopFab.module.css';
+import Arrow from 'public/icons/icon-arrow.svg';
 import { useEffect, useState } from 'react';
 
 const PAGE_OFFSET = 20;
@@ -31,9 +32,14 @@ const Fab = () => {
   }, []);
 
   return (
-    <S.Box onClick={scrollToTop} className={!ableScrollTop ? 'hidden' : null}>
-      <S.ArrowIcon />
-    </S.Box>
+    <button
+      onClick={scrollToTop}
+      className={[styles.box, !ableScrollTop ? styles.hidden : '']
+        .filter(Boolean)
+        .join(' ')}
+    >
+      <Arrow className={styles.arrowIcon} />
+    </button>
   );
 };
 

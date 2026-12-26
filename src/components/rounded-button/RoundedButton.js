@@ -1,4 +1,4 @@
-import * as S from './RoundedButton.style';
+import styles from './RoundedButton.module.css';
 
 const RoundedButton = ({
   icon,
@@ -8,16 +8,18 @@ const RoundedButton = ({
   type,
   disabled = false,
 }) => {
+  const classes = [styles.button, className].filter(Boolean).join(' ');
+
   return (
-    <S.Button
+    <button
       disabled={disabled}
       onClick={onClick}
-      className={className}
+      className={classes}
       type={type}
     >
       {icon}
       {children}
-    </S.Button>
+    </button>
   );
 };
 

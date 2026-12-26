@@ -1,6 +1,7 @@
 import { Placeholder } from 'components/placeholder';
+import NextImage from 'next/image';
 import { useState } from 'react';
-import * as S from './Image.style';
+import styles from './Image.module.css';
 
 const Image = ({ src, alt }) => {
   const [isLoaded, setIsLoaded] = useState(false);
@@ -12,11 +13,13 @@ const Image = ({ src, alt }) => {
   return (
     <>
       {!isLoaded && <Placeholder />}
-      <S.Img
+      <NextImage
         src={src}
         alt={alt}
         onLoad={onImgLoadHandler}
-        className={isLoaded ? 'visible' : undefined}
+        className={[styles.img, isLoaded ? styles.visible : '']
+          .filter(Boolean)
+          .join(' ')}
         fill
         sizes="(max-width: 768px) 50vw, 25vw"
         loading="lazy"

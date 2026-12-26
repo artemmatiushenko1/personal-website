@@ -1,4 +1,6 @@
-import * as S from './Intro.style';
+import styles from './Intro.module.css';
+import { RoundedButton } from 'components/rounded-button';
+import { Section } from 'components/section';
 import MouseIcon from 'public/icons/icon-mouse.svg';
 import { motion } from 'motion/react';
 
@@ -8,8 +10,8 @@ const Intro = () => {
   };
 
   return (
-    <S.Section>
-      <S.PhotoWrapper>
+    <Section className={styles.section}>
+      <div className={styles.photoWrapper}>
         <motion.img
           initial={{ x: '-100%', opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
@@ -17,32 +19,34 @@ const Intro = () => {
           src="/images/home-image.jpg"
           alt="Artem Matiushenko self portrait inspired by Sweet tooth"
         />
-      </S.PhotoWrapper>
-      <S.TextWrapper
-        as={motion.div}
+      </div>
+      <motion.div
+        className={styles.textWrapper}
         initial={{ y: '100%', opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 1 }}
       >
-        <S.Title>
+        <h1 className={styles.title}>
           <span>Artem </span>
           <span>Matiushenko</span>
-        </S.Title>
-        <S.Description>
+        </h1>
+        <p className={styles.description}>
           photographer & digital artist <span>from Ukraine</span>
-        </S.Description>
-      </S.TextWrapper>
-      <S.ButtonBox
+        </p>
+      </motion.div>
+      <motion.div
+        className={styles.buttonBox}
         initial={{ y: '100%', x: '-50%', opacity: 0 }}
         animate={{ y: 0, x: '-50%', opacity: 1 }}
         transition={{ duration: 1 }}
       >
-        <S.AboutButton
+        <RoundedButton
+          className={styles.aboutButton}
           icon={<MouseIcon />}
           onClick={onMoreButtonClickHandler}
         />
-      </S.ButtonBox>
-    </S.Section>
+      </motion.div>
+    </Section>
   );
 };
 

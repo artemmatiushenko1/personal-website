@@ -1,4 +1,4 @@
-import * as S from './NftCard.style';
+import styles from './NftCard.module.css';
 import EthIcon from 'public/icons/icon-eth.svg';
 import FndLogo from 'public/icons/logo-foundation.svg';
 import { truncateString } from 'utils/truncateString';
@@ -15,34 +15,36 @@ const NftCard = ({
   edition,
 }) => {
   return (
-    <S.NftCard>
-      <S.ImgContainer>
+    <div className={styles.nftCard}>
+      <div className={styles.imgContainer}>
         <Image src={imgUrl} alt={title} />
-      </S.ImgContainer>
-      <div>
-        <S.TitleWrapper>
-          <h3>{title}</h3>
-          <S.Edition>Edition {edition}</S.Edition>
-        </S.TitleWrapper>
-        <S.Desc>{truncateString(description)}</S.Desc>
       </div>
-      <S.Details>
-        <S.Price>
+      <div>
+        <div className={styles.titleWrapper}>
+          <h3>{title}</h3>
+          <p className={styles.edition}>Edition {edition}</p>
+        </div>
+        <p className={styles.desc}>{truncateString(description)}</p>
+      </div>
+      <div className={styles.details}>
+        <div className={styles.price}>
           <EthIcon width="24px" height="24px" /> <span>{price} ETH</span>
-        </S.Price>
-        <S.State $sold={sold}>{sold ? 'Sold' : 'Available'}</S.State>
-      </S.Details>
-      <S.Divider />
-      <S.MarketplaceDetails>
-        <S.Platform>
+        </div>
+        <div className={styles.state} data-sold={sold}>
+          {sold ? 'Sold' : 'Available'}
+        </div>
+      </div>
+      <div className={styles.divider} />
+      <div className={styles.marketplaceDetails}>
+        <div className={styles.platform}>
           <FndLogo width="20px" height="20px" />
           <p>{platform}</p>
-        </S.Platform>
-        <S.ViewNFTButton href={url} target="_blank">
+        </div>
+        <a className={styles.viewNftButton} href={url} target="_blank">
           View NFT
-        </S.ViewNFTButton>
-      </S.MarketplaceDetails>
-    </S.NftCard>
+        </a>
+      </div>
+    </div>
   );
 };
 

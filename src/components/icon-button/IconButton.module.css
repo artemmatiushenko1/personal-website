@@ -1,7 +1,4 @@
-import styled from 'styled-components';
-import { rgba } from 'polished';
-
-export const Button = styled.a`
+.button {
   background-color: transparent;
   border: none;
   width: 30px;
@@ -13,18 +10,18 @@ export const Button = styled.a`
   cursor: pointer;
   transition: background-color 0.2s ease;
 
-  svg {
+  & svg {
     width: 18px;
     height: auto;
     transition: transform 0.2s ease-in;
   }
 
   &:hover {
-    background: ${({ theme }) => rgba(theme.palette.common.white, 0.35)};
+    background: rgb(255 255 255 / 0.35);
     backdrop-filter: blur(10px);
 
-    svg {
+    & svg {
       transform: scale(0.85);
     }
   }
-`;
+}

@@ -1,0 +1,40 @@
+.box {
+  display: inline-block;
+  background-color: rgb(255 255 255 / 0.4);
+  border-radius: 100px;
+  padding: 10px;
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.link {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  column-gap: 20px;
+}
+
+.img {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+}
+
+.title {
+  color: var(--color-white);
+  font-size: 15px;
+  font-weight: var(--font-weight-regular);
+}
+
+.desc {
+  color: var(--color-white);
+  opacity: 0.5;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  max-width: 200px;
+  white-space: nowrap;
+  overflow: hidden;
+}

@@ -1,0 +1,75 @@
+@layer base, primitives;
+
+:root {
+  --color-white: #fff;
+  --color-black: #000;
+  --color-primary: #202020;
+  --color-primary-contrast: #fff;
+  --color-error: #d35400;
+  --color-gray-500: #c2c2c2;
+  --color-muted: #707070;
+  --color-selection: #2a99d1;
+
+  --font-primary: 'Jost', sans-serif;
+  --font-secondary: 'Courier Prime', monospace;
+  --font-weight-regular: 400;
+  --font-weight-medium: 600;
+
+  /* Breakpoint reference (used directly in @media rules):
+   * small: 700px | medium: 1045px | large: 1280px
+   */
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: inherit;
+  }
+
+  html {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: rgb(0 0 0 / 0);
+  }
+
+  body {
+    width: 100%;
+    height: 100%;
+    font-family: var(--font-primary);
+    font-weight: var(--font-weight-regular);
+    background-color: var(--color-primary);
+    color: var(--color-primary-contrast);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+
+    &::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: var(--color-white);
+      border-radius: 10px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: var(--color-primary);
+    }
+  }
+
+  #__next {
+    width: 100%;
+    height: 100%;
+  }
+
+  ::selection {
+    background-color: var(--color-selection);
+  }
+}

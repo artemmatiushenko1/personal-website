@@ -8,13 +8,11 @@
     "motion": "^15.0.3",
     "next": "^16.5.3",
     "nodemailer": "^6.9.0",
-    "polished": "^4.1.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-loader-spinner": "^8.0.2",
     "react-select": "^5.10.2",
     "sharp": "^0.35.6",
-    "styled-components": "^6.7.0",
     "yet-another-react-lightbox": "^3.33.2",
     "yup": "^0.32.11"
   },

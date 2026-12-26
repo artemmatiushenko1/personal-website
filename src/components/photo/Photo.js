@@ -1,14 +1,14 @@
-import * as S from './Photo.style';
+import styles from './Photo.module.css';
 import { Image } from 'components/image';
 
 const Photo = ({ src, alt, year, onClick }) => {
   return (
-    <S.ImgContainer onClick={onClick}>
-      <S.Overlay>
+    <div className={styles.imgContainer} onClick={onClick}>
+      <div className={styles.overlay}>
         <div>{year}</div>
-      </S.Overlay>
+      </div>
       <Image src={src} alt={alt} />
-    </S.ImgContainer>
+    </div>
   );
 };
 

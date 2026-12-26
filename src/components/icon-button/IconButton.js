@@ -1,10 +1,10 @@
-import * as S from './IconButton.style';
+import styles from './IconButton.module.css';
 
 const IconButton = ({ icon, href, title }) => {
   return (
-    <S.Button href={href} target="_blank" title={title}>
+    <a className={styles.button} href={href} target="_blank" title={title}>
       {icon}
-    </S.Button>
+    </a>
   );
 };
 

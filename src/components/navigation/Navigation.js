@@ -1,12 +1,12 @@
-import * as S from './Navigation.style';
+import styles from './Navigation.module.css';
+import LogoSvg from 'public/icons/logo.svg';
 import { HamburgerButton } from 'components/humburger-button';
-import { ThemeContext } from 'styled-components';
-import { useContext, useState } from 'react';
+import { useState, useEffect } from 'react';
 import NavLink from 'components/nav-link/NavLink';
 import useMediaQuery from 'src/hooks/useMediaQuery';
 import { useRouter } from 'next/router';
-import { useEffect } from 'react';
 import { motion } from 'motion/react';
+import breakpoints from 'theme/breakpoints';
 
 const routes = [
   { path: '/', name: 'Home' },
@@ -15,7 +15,6 @@ const routes = [
 ];
 
 const Navigation = () => {
-  const { breakpoints } = useContext(ThemeContext);
   const isTablet = useMediaQuery(`(max-width: ${breakpoints.medium})`);
   const [isNavVisible, setIsNavVisible] = useState(false);
   const { pathname } = useRouter();
@@ -37,25 +36,30 @@ const Navigation = () => {
   };
 
   return (
-    <S.Header
-      as={motion.header}
+    <motion.header
+      className={styles.header}
       initial={{ y: '-100%', x: '-50%', opacity: 0 }}
       animate={{ y: 0, x: '-50%', opacity: 1 }}
       transition={{ duration: 1 }}
     >
-      <S.NavContainer>
+      <div className={styles.navContainer}>
         <NavLink href="/">
-          <S.Logo />
+          <LogoSvg className={styles.logo} />
         </NavLink>
         {isTablet ? (
           <HamburgerButton isActive={isNavVisible} onClick={toggleHav} />
         ) : null}
-        <S.Nav $isVisible={isNavVisible}>
-          <S.LinksList>
+        <nav className={styles.nav} data-visible={isNavVisible}>
+          <ul className={styles.linksList}>
             {routes.map(({ path, name }) => (
-              <S.ListItem
+              <li
                 key={name}
-                className={selectedPage === path ? 'selected' : ''}
+                className={[
+                  styles.listItem,
+                  selectedPage === path ? styles.selected : '',
+                ]
+                  .filter(Boolean)
+                  .join(' ')}
                 onClick={() => {
                   onNavItemSelected(path);
                 }}
@@ -63,12 +67,12 @@ const Navigation = () => {
                 <NavLink href={path} title={name}>
                   {name}
                 </NavLink>
-              </S.ListItem>
+              </li>
             ))}
-          </S.LinksList>
-        </S.Nav>
-      </S.NavContainer>
-    </S.Header>
+          </ul>
+        </nav>
+      </div>
+    </motion.header>
   );
 };
 

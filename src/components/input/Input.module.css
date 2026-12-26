@@ -1,0 +1,41 @@
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+.labelsWrapper {
+  display: flex;
+  justify-content: space-between;
+}
+
+.helperText {
+  color: var(--color-error);
+  font-size: 14px;
+  animation: fadeIn 0.2s ease;
+}
+
+.input {
+  border: none;
+  outline: none;
+  padding: 10px 15px;
+  font-family: inherit;
+  font-size: 16px;
+  border-radius: 4px;
+  width: 100%;
+}
+
+.textArea {
+  composes: input;
+  height: 150px;
+  resize: none;
+}
+
+.label {
+  display: block;
+  margin-bottom: 10px;
+}

@@ -1,5 +1,7 @@
 import Container from 'components/container';
-import * as S from './About.style';
+import { RoundedButton } from 'components/rounded-button';
+import { Section } from 'components/section';
+import styles from './About.module.css';
 import ExploreIcon from 'public/icons/icon-compass.svg';
 import { useRouter } from 'next/router';
 import { motion } from 'motion/react';
@@ -15,10 +17,10 @@ const About = () => {
   const age = getAge(process.env.NEXT_PUBLIC_BIRTHDAY_DATE);
 
   return (
-    <S.Section id="about">
-      <Container>
-        <S.Text
-          as={motion.div}
+    <Section id="about" className={styles.section}>
+      <Container className={styles.container}>
+        <motion.p
+          className={styles.text}
           initial={{ opacity: 0, y: 70 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 1 }}
@@ -44,23 +46,24 @@ const About = () => {
           <br />
           <br />
           <span>Join me in this incredible journey!✨</span>
-        </S.Text>
-        <S.ButtonBox
-          as={motion.div}
+        </motion.p>
+        <motion.div
+          className={styles.buttonBox}
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.2 }}
           viewport={{ once: true, amount: 0.01 }}
         >
-          <S.ExploreButton
+          <RoundedButton
+            className={styles.exploreButton}
             icon={<ExploreIcon />}
             onClick={onExploreButtonClickHandler}
           >
             explore portfolio
-          </S.ExploreButton>
-        </S.ButtonBox>
+          </RoundedButton>
+        </motion.div>
       </Container>
-    </S.Section>
+    </Section>
   );
 };
 

@@ -1,0 +1,11 @@
+.footer {
+  text-transform: uppercase;
+  color: var(--color-white);
+  font-size: 12px;
+  text-align: center;
+  padding: 70px 30px 40px 30px;
+
+  @media (max-width: 700px) {
+    padding: 40px 30px;
+  }
+}

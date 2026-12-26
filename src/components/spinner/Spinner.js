@@ -1,9 +1,9 @@
 import { Oval } from 'react-loader-spinner';
-import * as S from './Spinner.style';
+import styles from './Spinner.module.css';
 
 const Spinner = () => {
   return (
-    <S.Box>
+    <div className={styles.box}>
       <Oval
         ariaLabel="loading-indicator"
         height={40}
@@ -12,7 +12,7 @@ const Spinner = () => {
         color="#000"
         secondaryColor="transparent"
       />
-    </S.Box>
+    </div>
   );
 };
 

@@ -1,0 +1,14 @@
+.section {
+  padding: 90px 20px 20px 20px;
+
+  @media (max-width: 700px) {
+    padding: 80px 10px 15px 10px;
+  }
+}
+
+.container {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}

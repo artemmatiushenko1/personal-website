@@ -1,14 +1,14 @@
-import * as S from './HamburgerButton.style';
+import styles from './HamburgerButton.module.css';
 
 const HamburgerButton = ({ onClick, isActive }) => {
   return (
-    <S.Box onClick={onClick}>
+    <div className={styles.box} onClick={onClick}>
       <div>
-        <S.LineTop $isActive={isActive} />
-        <S.LineMiddle $isActive={isActive} />
-        <S.LineBottom $isActive={isActive} />
+        <span className={styles.lineTop} data-active={isActive} />
+        <span className={styles.lineMiddle} data-active={isActive} />
+        <span className={styles.lineBottom} data-active={isActive} />
       </div>
-    </S.Box>
+    </div>
   );
 };
 
