@@ -1,5 +1,4 @@
 import Layout from 'components/layout';
-import 'yet-another-react-lightbox/styles.css';
 import 'styles/globals.css';
 
 export const metadata = {

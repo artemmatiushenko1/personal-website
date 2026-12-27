@@ -11,6 +11,7 @@ export const createMetadata = ({
   description,
   keywords,
   path,
+  image = PREVIEW_IMAGE,
 }) => ({
   title,
   description,
@@ -21,7 +22,7 @@ export const createMetadata = ({
     siteName: SITE_NAME,
     title: socialTitle,
     description,
-    images: PREVIEW_IMAGE,
+    images: image,
   },
   twitter: {
     card: 'summary_large_image',
@@ -29,7 +30,7 @@ export const createMetadata = ({
     creator: '@_artemko',
     title: socialTitle,
     description,
-    images: PREVIEW_IMAGE,
+    images: image,
   },
   other: { 'twitter:url': `https://www.artem-matiushenko.com${path}` },
 });

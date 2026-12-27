@@ -1,0 +1,206 @@
+.viewer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: none;
+  background: none;
+  color: var(--color-text);
+  overflow: hidden;
+  /* No vertical panning, so touches never scroll the page behind */
+  touch-action: pan-x pinch-zoom;
+
+  &::backdrop {
+    background: none;
+  }
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-background);
+  opacity: 0;
+  transition:
+    opacity 0.3s ease,
+    background-color 0.25s ease;
+
+  [data-visible='true'] > & {
+    opacity: 1;
+  }
+
+  [data-quiet='true'] > & {
+    background-color: #000;
+  }
+}
+
+.track {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow: auto hidden;
+  overscroll-behavior: contain;
+  outline: none;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  /* Leaves vertical movement to the pull-to-close gesture */
+  touch-action: pan-x pinch-zoom;
+}
+
+.slide {
+  flex: 0 0 100%;
+  height: 100%;
+  padding: 72px 0 100px;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+.stage {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  container-type: size;
+
+  /* As large as fits the stage, whatever the shape of the photo */
+  & img {
+    display: block;
+    width: min(100cqw, 100cqh * var(--ratio));
+    aspect-ratio: var(--ratio);
+    user-select: none;
+
+    &:not([src]) {
+      visibility: hidden;
+    }
+  }
+}
+
+/* A tap on the photo hides everything around it */
+.header,
+.previous,
+.next,
+.strip {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.2s ease,
+    visibility 0.2s;
+
+  [data-visible='true']:not([data-quiet='true']) > & {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+.header {
+  position: absolute;
+  inset: 0 0 auto;
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  height: 72px;
+  padding: 0 10px;
+  text-align: center;
+}
+
+.title {
+  font-size: 15px;
+  font-weight: var(--font-weight-medium);
+}
+
+.date {
+  margin-top: 2px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--color-text);
+  cursor: pointer;
+
+  & svg {
+    width: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &:disabled {
+    color: var(--color-button-text-disabled);
+    cursor: default;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: -2px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:disabled) {
+      background-color: var(--color-surface);
+    }
+  }
+}
+
+.previous,
+.next {
+  position: absolute;
+  top: calc(50% - 22px);
+
+  /* Photos are swiped on touch screens */
+  @media (hover: none), (pointer: coarse), (max-width: 700px) {
+    display: none;
+  }
+}
+
+.previous {
+  left: 10px;
+}
+
+.next {
+  right: 10px;
+}
+
+.strip {
+  position: absolute;
+  inset: auto 0 max(24px, env(safe-area-inset-bottom));
+  display: flex;
+  gap: 2px;
+  padding: 0 50%;
+  overflow-x: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-x;
+  scrollbar-width: none;
+
+  & button {
+    flex: 0 0 32px;
+    height: 46px;
+    border: none;
+    border-radius: 3px;
+    overflow: hidden;
+    background-color: var(--color-surface);
+    opacity: 0.5;
+    cursor: pointer;
+
+    &[aria-current='true'] {
+      opacity: 1;
+    }
+  }
+
+  & img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}

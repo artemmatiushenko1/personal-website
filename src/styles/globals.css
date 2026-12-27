@@ -28,6 +28,7 @@
   --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
   --ease-out-quad: cubic-bezier(0.25, 0.46, 0.45, 0.94);
   --ease-in-out-cubic: cubic-bezier(0.645, 0.045, 0.355, 1);
+  --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
   --duration-hover: 0.15s;
 
   --font-primary: 'Inter', sans-serif;
@@ -87,9 +88,52 @@
     &::-webkit-scrollbar-track {
       background: var(--color-background);
     }
+
+    /* An open photo covers the page, so its scrollbar blends in. It keeps its
+       width, because removing it would shift the page. */
+    &:has(dialog[open])::-webkit-scrollbar-thumb {
+      background: transparent;
+    }
+
+    &:has(dialog[open][data-quiet='true'])::-webkit-scrollbar-track {
+      background: #000;
+    }
   }
 
   ::selection {
     background-color: var(--color-selection);
   }
+}
+
+/* View transitions: an album cover moves to its place in the album's grid */
+::view-transition {
+  /* Keeps the page clickable while the cover moves */
+  pointer-events: none;
+}
+
+::view-transition-group(.album-cover) {
+  z-index: 1;
+  animation-duration: 0.45s;
+  animation-timing-function: var(--ease-ios);
+
+  @media (prefers-reduced-motion: reduce) {
+    animation-duration: 0s;
+  }
+}
+
+/* The floating bars stay still, above the moving cover */
+::view-transition-group(navigation),
+::view-transition-group(portfolio-bar) {
+  z-index: 2;
+  animation: none;
+}
+
+::view-transition-old(navigation),
+::view-transition-old(portfolio-bar) {
+  display: none;
+}
+
+::view-transition-new(navigation),
+::view-transition-new(portfolio-bar) {
+  animation: none;
 }

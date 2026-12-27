@@ -11,15 +11,17 @@ import { MotionConfig } from 'motion/react';
 
 const Layout = ({ children }) => {
   const pathname = usePathname();
+  // The photos there reach the edges, so floating buttons would cover them
+  const isPortfolio = pathname.startsWith('/portfolio');
   const isMobile = useMediaQuery(`(max-width: ${breakpoints.small})`);
 
   return (
     <MotionConfig reducedMotion="user">
       <Navigation />
-      {!isMobile && <Socials hidden={pathname === '/links'} />}
+      {!isMobile && <Socials hidden={pathname === '/links' || isPortfolio} />}
       {children}
-      <Footer />
-      {pathname !== '/contact' && <ScrollTopFab />}
+      <Footer aboveTabBar={isPortfolio} />
+      {pathname !== '/contact' && !isPortfolio && <ScrollTopFab />}
     </MotionConfig>
   );
 };

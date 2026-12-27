@@ -11,6 +11,10 @@ const routes = [
   { path: '/links', name: 'Links', Icon: LinkIcon },
 ];
 
+// Albums live under /portfolio, so they keep its tab active
+const matchesRoute = (pathname, path) =>
+  pathname === path || (path !== '/' && pathname.startsWith(`${path}/`));
+
 const Navigation = () => {
   const pathname = usePathname();
   // Updated on click, so the swatch moves before the next page has loaded
@@ -20,7 +24,9 @@ const Navigation = () => {
     setSelectedPage(pathname);
   }, [pathname]);
 
-  const activeIndex = routes.findIndex(({ path }) => path === selectedPage);
+  const activeIndex = routes.findIndex(({ path }) =>
+    matchesRoute(selectedPage, path)
+  );
   const hasActiveTab = activeIndex !== -1;
 
   // On pages without a tab the swatch fades out where it was last shown
@@ -39,10 +45,14 @@ const Navigation = () => {
     }
   };
 
-  const isActive = (path) => path === selectedPage;
+  const isActive = (path) => matchesRoute(selectedPage, path);
 
   return (
-    <header className={styles.header}>
+    // Inline, because CSS modules would rename it. Used in globals.css
+    <header
+      className={styles.header}
+      style={{ viewTransitionName: 'navigation' }}
+    >
       <nav className={styles.nav}>
         <div
           className={styles.tabs}

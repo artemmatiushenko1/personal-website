@@ -1,7 +1,10 @@
+import { PageHeader } from 'components/page-header';
+import { PhotoGrid } from 'components/photo-grid';
+import { Section } from 'components/section';
 import { getFirestoreRecords } from 'lib/api';
-import { sortByDate } from 'src/utils';
+import { getPhotosSummary, sortByDate } from 'src/utils';
+import styles from 'styles/pages/Portfolio.module.css';
 import { createMetadata } from 'utils/createMetadata';
-import PortfolioGallery from './PortfolioGallery';
 
 const currentYear = new Date().getFullYear();
 
@@ -14,9 +17,16 @@ export const metadata = createMetadata({
 });
 
 const Portfolio = async () => {
-  const artworks = await getFirestoreRecords('artworks');
+  const photos = sortByDate(await getFirestoreRecords('artworks'));
 
-  return <PortfolioGallery artworks={sortByDate(artworks)} />;
+  return (
+    <Section className={styles.section}>
+      <div className={styles.header}>
+        <PageHeader title="Library" description={getPhotosSummary(photos)} />
+      </div>
+      <PhotoGrid photos={photos} />
+    </Section>
+  );
 };
 
 export default Portfolio;

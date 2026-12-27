@@ -1,0 +1,52 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+
+  @media (min-width: 1800px) {
+    grid-template-columns: repeat(7, 1fr);
+  }
+
+  @media (max-width: 1045px) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  @media (max-width: 700px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.tile {
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: none;
+  background-color: var(--color-surface);
+  cursor: pointer;
+
+  & img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--color-text);
+    outline-offset: -3px;
+  }
+}
+
+/* The attribute is set by PortfolioShell */
+[data-whole-photos='true'] .grid {
+  gap: 10px;
+  padding: 0 10px;
+
+  & .tile {
+    background: none;
+  }
+
+  & .tile img {
+    object-fit: contain;
+  }
+}
