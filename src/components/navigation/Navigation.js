@@ -1,10 +1,7 @@
-import { cx } from 'utils/cx';
-import styles from './Navigation.module.css';
 import { useState, useEffect } from 'react';
-import NavLink from 'components/nav-link/NavLink';
-import useMediaQuery from 'src/hooks/useMediaQuery';
 import { usePathname } from 'next/navigation';
-import breakpoints from 'theme/breakpoints';
+import NavLink from 'components/nav-link/NavLink';
+import styles from './Navigation.module.css';
 
 const routes = [
   { path: '/', name: 'Home' },
@@ -13,50 +10,59 @@ const routes = [
 ];
 
 const Navigation = () => {
-  const isTablet = useMediaQuery(`(max-width: ${breakpoints.medium})`);
-  const [isNavVisible, setIsNavVisible] = useState(false);
   const pathname = usePathname();
+  // Updated on click, so the swatch moves before the next page has loaded
   const [selectedPage, setSelectedPage] = useState(pathname);
 
   useEffect(() => {
     setSelectedPage(pathname);
   }, [pathname]);
 
-  const toggleHav = () => {
-    setIsNavVisible((prevState) => {
-      return !prevState;
-    });
-  };
+  const activeIndex = routes.findIndex(({ path }) => path === selectedPage);
+  const hasActiveTab = activeIndex !== -1;
 
-  const onNavItemSelected = (path) => {
-    setIsNavVisible(false);
-    setSelectedPage(path);
-  };
+  // On pages without a tab the swatch fades out where it was last shown
+  const [swatchIndex, setSwatchIndex] = useState(Math.max(activeIndex, 0));
+  if (hasActiveTab && activeIndex !== swatchIndex) {
+    setSwatchIndex(activeIndex);
+  }
 
   return (
     <header className={styles.header}>
-      <div className={styles.navContainer}>
-        <nav className={styles.nav} data-visible={isNavVisible}>
-          <ul className={styles.linksList}>
+      <nav className={styles.nav}>
+        <div
+          className={styles.tabs}
+          style={{ '--tab-count': routes.length, '--tab-index': swatchIndex }}
+        >
+          <ul className={styles.list}>
             {routes.map(({ path, name }) => (
-              <li
-                key={name}
-                className={cx(
-                  styles.listItem,
-                  selectedPage === path && styles.selected
-                )}
-                onClick={() => {
-                  onNavItemSelected(path);
-                }}
-              >
-                <NavLink href={path} title={name}>
+              <li key={path}>
+                <NavLink
+                  href={path}
+                  className={styles.tab}
+                  onNavigate={() => setSelectedPage(path)}
+                >
                   {name}
                 </NavLink>
               </li>
             ))}
           </ul>
-        </nav>
-      </div>
+
+          {/* A copy of the tabs in their active colors, clipped to one tab.
+              Moving the clip moves the swatch and recolors the text with it. */}
+          <div
+            className={styles.activeTabs}
+            data-visible={hasActiveTab}
+            aria-hidden="true"
+          >
+            {routes.map(({ path, name }) => (
+              <span key={path} className={styles.tab}>
+                {name}
+              </span>
+            ))}
+          </div>
+        </div>
+      </nav>
     </header>
   );
 };
