@@ -1,9 +1,14 @@
 /**
  * @param birthdayDate - birthday date string in YYYY-MM-DD format
+ * @returns the age, or null if the date is missing or invalid
  */
 export const getAge = (birthdayDateString) => {
   const today = new Date();
   const birthday = new Date(birthdayDateString);
+
+  if (Number.isNaN(birthday.getTime())) {
+    return null;
+  }
 
   const todayYear = today.getFullYear();
   const birthdayYear = birthday.getFullYear();

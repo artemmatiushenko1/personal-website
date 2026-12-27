@@ -10,16 +10,13 @@ import portrait from 'public/images/portrait.jpg';
 import { useRouter } from 'next/navigation';
 import { motion } from 'motion/react';
 import { easeOutExpo } from 'styles/animations/easings';
-import { getAge } from 'utils/getAge';
 
-const About = () => {
+const About = ({ age }) => {
   const router = useRouter();
 
   const onExploreButtonClickHandler = () => {
     router.push('/portfolio');
   };
-
-  const age = getAge(process.env.NEXT_PUBLIC_BIRTHDAY_DATE);
 
   return (
     <Section id="about" className={styles.section}>
@@ -48,8 +45,8 @@ const About = () => {
             viewport={{ once: true, amount: 0.01 }}
           >
             Hi, I am Artem Matiushenko or as most people know me - artemko,
-            {` ${age} `} years old art photographer from a small village in
-            Ukraine.
+            {age !== null && ` ${age} years old`} art photographer from a small
+            village in Ukraine.
             <br />
             <br />
             For now, I have been doing photography for about 4 years and I am
