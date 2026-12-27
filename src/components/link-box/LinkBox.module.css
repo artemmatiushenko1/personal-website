@@ -9,7 +9,11 @@
 
   @media (hover: hover) and (pointer: fine) {
     &:hover {
-      background-color: var(--color-surface-hover);
+      --title-color: var(--color-button-text);
+      --desc-color: var(--color-button-text);
+      --icon-color: var(--brand-color);
+
+      background-color: var(--brand-color);
     }
   }
 
@@ -27,20 +31,33 @@
   column-gap: 20px;
 }
 
-.img {
+.icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
   width: 43px;
   height: 43px;
   border-radius: 50%;
+  background-color: var(--color-background);
+  color: var(--icon-color, var(--color-text));
+  transition: color var(--duration-hover) ease;
+
+  & svg {
+    width: 20px;
+    height: 20px;
+  }
 }
 
 .title {
-  color: var(--color-text);
+  color: var(--title-color, var(--color-text));
   font-size: 15px;
+  transition: color var(--duration-hover) ease;
   font-weight: var(--font-weight-regular);
 }
 
 .desc {
-  color: var(--color-text-muted);
+  color: var(--desc-color, var(--color-text-muted));
+  transition: color var(--duration-hover) ease;
   font-size: 12px;
   text-overflow: ellipsis;
   max-width: min(240px, 60vw);
