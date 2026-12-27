@@ -1,6 +1,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
+import { cx } from 'utils/cx';
 import styles from './template.module.css';
 
 // Remounts on every navigation, so each page fades in.
@@ -9,7 +10,9 @@ const Template = ({ children }) => {
   const pathname = usePathname();
 
   return (
-    <div className={pathname === '/' ? undefined : styles.fade}>{children}</div>
+    <div className={cx(styles.page, pathname !== '/' && styles.fade)}>
+      {children}
+    </div>
   );
 };
 

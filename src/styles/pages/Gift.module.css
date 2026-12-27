@@ -1,9 +1,9 @@
 .section {
-  padding: 120px 20px 0;
+  padding: 90px 20px 0;
 
   /* Keeps the ticket clear of the social icons on the left */
   @media screen and (max-width: 1200px) {
-    padding: 120px 80px 0;
+    padding: 90px 80px 0;
   }
 
   @media screen and (max-width: 700px) {
@@ -11,7 +11,6 @@
   }
 
   @media print {
-    min-height: 0;
     /* One page tall, so the lower notch doesn't spill onto a second page */
     height: 100vh;
     overflow: hidden;
@@ -21,7 +20,9 @@
 }
 
 .container {
-  max-width: 1000px;
+  /* The ticket shrinks on short screens, so the page fits without scrolling.
+   * 420px is everything but the ticket, and 2.52 is the ticket's proportions */
+  max-width: clamp(740px, (100svh - 420px) * 2.52, 1000px);
 
   @media print {
     max-width: none;
@@ -46,12 +47,11 @@
   justify-content: space-between;
   align-items: flex-end;
   gap: 32px;
-  margin-top: 48px;
+  margin-top: 32px;
 
   @media (max-width: 700px) {
     flex-direction: column;
     align-items: stretch;
-    margin-top: 32px;
     padding: 0 6px;
   }
 }

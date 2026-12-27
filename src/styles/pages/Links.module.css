@@ -1,5 +1,5 @@
 .section {
-  padding: 120px 20px 0 20px;
+  padding: 90px 20px 0 20px;
 
   @media (max-width: 700px) {
     padding: 80px 10px 0 10px;

@@ -2,7 +2,7 @@
   color: var(--color-text-muted);
   font-size: 13px;
   text-align: center;
-  padding: 70px 30px 40px 30px;
+  padding: 40px 30px;
 
   /* The extra space at the bottom keeps the text above the scroll-top button */
   @media (max-width: 700px) {
