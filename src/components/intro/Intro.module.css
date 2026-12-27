@@ -38,23 +38,6 @@
   /* Hides the lower part of the carousel wheel */
   overflow: hidden;
   padding: 96px 0 40px;
-
-  /* Blurs the cards toward the left and right edges. It stays put, so cards
-     come into focus as they move inward. */
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    backdrop-filter: blur(6px);
-    mask-image: linear-gradient(
-      to right,
-      #000 4%,
-      transparent 20%,
-      transparent 80%,
-      #000 96%
-    );
-  }
 }
 
 .textWrapper {

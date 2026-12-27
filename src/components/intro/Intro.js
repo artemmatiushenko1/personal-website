@@ -2,6 +2,7 @@
 
 import styles from './Intro.module.css';
 import { RoundedButton } from 'components/rounded-button';
+import { EdgeDispersion } from 'components/edge-dispersion';
 import { PhotoCarousel } from 'components/photo-carousel';
 import { Section } from 'components/section';
 import MouseIcon from 'public/icons/icon-mouse.svg';
@@ -14,6 +15,8 @@ const Intro = () => {
   return (
     <Section className={styles.section}>
       <PhotoCarousel />
+      {/* Stays put, so cards come into focus as they move inward */}
+      <EdgeDispersion />
       <div className={styles.textWrapper}>
         <h1 className={styles.title}>
           <span>Artem </span>

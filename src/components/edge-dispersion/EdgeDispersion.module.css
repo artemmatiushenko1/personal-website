@@ -1,0 +1,30 @@
+.wrapper {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.filter {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.left,
+.right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 20%;
+  backdrop-filter: blur(6px);
+}
+
+.left {
+  left: 0;
+  mask-image: linear-gradient(to right, #000 40%, transparent);
+}
+
+.right {
+  right: 0;
+  mask-image: linear-gradient(to left, #000 40%, transparent);
+}
