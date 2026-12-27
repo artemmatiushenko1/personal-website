@@ -1,17 +1,22 @@
+'use client';
+
+import { useSearchParams } from 'next/navigation';
 import Container from 'components/container';
 import { PageHeader } from 'components/page-header';
 import { Section } from 'components/section';
+import { getGiftTranslations } from 'lib/giftTranslations';
 import styles from 'styles/pages/Gift.module.css';
 
-const GiftNotFound = () => (
-  <Section className={styles.section}>
-    <Container className={styles.container}>
-      <PageHeader
-        title="Certificate not found"
-        description="Check the code in the link, or scan the QR code on the ticket again"
-      />
-    </Container>
-  </Section>
-);
+const GiftNotFound = () => {
+  const t = getGiftTranslations(useSearchParams().get('lang'));
+
+  return (
+    <Section className={styles.section} lang={t.lang}>
+      <Container className={styles.container}>
+        <PageHeader title={t.notFoundTitle} description={t.notFoundDescription} />
+      </Container>
+    </Section>
+  );
+};
 
 export default GiftNotFound;

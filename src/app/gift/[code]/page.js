@@ -4,6 +4,7 @@ import { GiftTicket } from 'components/gift-ticket';
 import { PageHeader } from 'components/page-header';
 import { Section } from 'components/section';
 import { getGift } from 'lib/gifts';
+import { getGiftTranslations } from 'lib/giftTranslations';
 import styles from 'styles/pages/Gift.module.css';
 import { formatDate } from 'utils/formatDate';
 import SavePdfButton from './SavePdfButton';
@@ -11,13 +12,15 @@ import SavePdfButton from './SavePdfButton';
 // Always current, so a certificate stops being valid as soon as it is used
 export const dynamic = 'force-dynamic';
 
-export const metadata = {
-  title: 'Gift certificate - Artem Matiushenko',
-  description: 'A gift certificate for a photo session with Artem Matiushenko',
-  robots: { index: false, follow: false },
-};
+export const generateMetadata = async ({ searchParams }) => {
+  const t = getGiftTranslations((await searchParams).lang);
 
-const INCLUDED = ['1-hour outdoor session', 'Up to 30 edited photos'];
+  return {
+    title: t.metaTitle,
+    description: t.metaDescription,
+    robots: { index: false, follow: false },
+  };
+};
 
 const BOOKING_URL = 'https://www.instagram.com/_artemko/';
 
@@ -38,18 +41,19 @@ const PRINT_STYLES = `
   }
 `;
 
-const getDescription = ({ status, expiresAt, usedAt }) => {
+const getDescription = ({ status, expiresAt, usedAt }, t) => {
   if (status === 'used') {
-    return `This certificate was used on ${formatDate(usedAt)}`;
+    return t.used(formatDate(usedAt, t.lang));
   }
   if (status === 'expired') {
-    return `This certificate expired on ${formatDate(expiresAt)}`;
+    return t.expired(formatDate(expiresAt, t.lang));
   }
-  return 'Message me on Instagram to pick a date';
+  return t.valid;
 };
 
-const Gift = async ({ params }) => {
+const Gift = async ({ params, searchParams }) => {
   const { code } = await params;
+  const t = getGiftTranslations((await searchParams).lang);
   const gift = await getGift(code);
 
   if (!gift) {
@@ -57,13 +61,13 @@ const Gift = async ({ params }) => {
   }
 
   return (
-    <Section className={styles.section}>
+    <Section className={styles.section} lang={t.lang}>
       <style>{PRINT_STYLES}</style>
       <Container className={styles.container}>
         <div className={styles.screenOnly}>
           <PageHeader
-            title={`A gift for ${gift.recipient}`}
-            description={getDescription(gift)}
+            title={t.title(gift.recipient)}
+            description={getDescription(gift, t)}
           />
         </div>
         <div
@@ -71,21 +75,19 @@ const Gift = async ({ params }) => {
           data-inactive={gift.status !== 'valid'}
           data-print-area
         >
-          <GiftTicket {...gift} />
+          <GiftTicket {...gift} lang={t.lang} />
         </div>
         {gift.status === 'valid' && (
           <div className={styles.screenOnly}>
             <div className={styles.info}>
               <div>
-                <h2 className={styles.subtitle}>What’s included</h2>
+                <h2 className={styles.subtitle}>{t.includedTitle}</h2>
                 <ul className={styles.included}>
-                  {INCLUDED.map((item) => (
+                  {t.included.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
-                <p className={styles.note}>
-                  We’ll pick another date if the weather is bad
-                </p>
+                <p className={styles.note}>{t.note}</p>
               </div>
               <div className={styles.actions}>
                 <a
@@ -94,9 +96,9 @@ const Gift = async ({ params }) => {
                   target="_blank"
                   rel="noopener"
                 >
-                  Book your session
+                  {t.book}
                 </a>
-                <SavePdfButton />
+                <SavePdfButton>{t.save}</SavePdfButton>
               </div>
             </div>
           </div>
