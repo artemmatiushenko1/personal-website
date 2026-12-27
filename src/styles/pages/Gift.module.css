@@ -89,13 +89,6 @@
   composes: button from '../../components/rounded-button/RoundedButton.module.css';
 }
 
-.bookButton,
-.secondaryButton {
-  justify-content: center;
-  min-height: 44px;
-  text-decoration: none;
-}
-
 .secondaryButton {
   background-color: var(--color-surface);
   color: var(--color-text);

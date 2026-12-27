@@ -7,9 +7,13 @@
     color: var(--color-button-text);
     display: flex;
     align-items: center;
+    justify-content: center;
+    min-height: 47px;
     padding: 11.5px 23px;
     font-size: 14px;
     line-height: 16px;
+    /* For links styled as buttons */
+    text-decoration: none;
     transition:
       background-color var(--duration-hover) ease,
       transform 0.15s var(--ease-out-quad),

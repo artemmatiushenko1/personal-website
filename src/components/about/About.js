@@ -78,7 +78,7 @@ const About = ({ age }) => {
             icon={<ExploreIcon />}
             onClick={onExploreButtonClickHandler}
           >
-            explore portfolio
+            Explore portfolio
           </RoundedButton>
         </motion.div>
       </Container>
