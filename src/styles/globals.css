@@ -4,6 +4,7 @@
   /* Page */
   --color-background: #fff;
   --color-surface: rgb(0 0 0 / 0.05);
+  --color-surface-hover: rgb(0 0 0 / 0.09);
   --color-border: rgb(0 0 0 / 0.1);
   --color-text: #000;
   --color-text-muted: #707070;
@@ -22,6 +23,13 @@
   --color-error: #b84600;
   --color-success: #1e8449;
   --color-selection: #2a99d1;
+
+  /* Motion: ease-out for things appearing, ease-in-out for things moving.
+   * Keep in sync with animations/easings.js */
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-out-quad: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-in-out-cubic: cubic-bezier(0.645, 0.045, 0.355, 1);
+  --duration-hover: 0.15s;
 
   --font-primary: 'Inter', sans-serif;
   --font-secondary: 'Courier Prime', monospace;
@@ -47,8 +55,11 @@
     height: 100%;
     box-sizing: border-box;
     -webkit-overflow-scrolling: touch;
-    scroll-behavior: smooth;
     -webkit-tap-highlight-color: rgb(0 0 0 / 0);
+
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
   }
 
   body {

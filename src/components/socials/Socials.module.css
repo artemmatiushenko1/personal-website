@@ -7,6 +7,34 @@
   transform: translateY(-50%);
   row-gap: 15px;
   z-index: 100;
+  transition:
+    opacity 0.5s var(--ease-out-expo) 0.2s,
+    translate 0.5s var(--ease-out-expo) 0.2s,
+    visibility 0s;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @starting-style {
+      translate: -16px 0;
+    }
+  }
+
+  /* Leaves the way it came in, but faster */
+  &.hidden {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.15s ease,
+      translate 0.15s var(--ease-out-quad),
+      visibility 0s 0.15s;
+
+    @media (prefers-reduced-motion: no-preference) {
+      translate: -16px 0;
+    }
+  }
 
   @media (max-width: 1280px) {
     right: 25px;

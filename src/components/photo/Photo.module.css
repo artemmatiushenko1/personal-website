@@ -14,7 +14,9 @@
   opacity: 0;
   left: 10px;
   background-color: var(--color-overlay);
-  transition: transform 0.2s ease;
+  transition:
+    transform var(--duration-hover) var(--ease-out-expo),
+    opacity var(--duration-hover) ease;
   z-index: 100;
 
   @media (max-width: 700px) {
@@ -24,13 +26,19 @@
   }
 }
 
+/* Clips and shrinks on press, while .imgContainer stays still under the cursor */
+.frame {
+  position: absolute;
+  inset: 0;
+  border-radius: 5px;
+  overflow: hidden;
+  transition: transform 0.15s var(--ease-out-quad);
+}
+
 .imgContainer {
   max-width: 100%;
   width: 100%;
   height: 400px;
-  transition: transform 0.2s ease;
-  border-radius: 5px;
-  overflow: hidden;
   position: relative;
   cursor: pointer;
 
@@ -38,12 +46,36 @@
     height: 60vw;
   }
 
-  &:hover {
-    transform: translateY(-4px);
+  & img {
+    transition:
+      opacity 0.4s ease,
+      transform var(--duration-hover) var(--ease-out-expo);
+  }
 
-    & .overlay {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover .overlay {
       transform: translateY(0);
       opacity: 1;
+    }
+  }
+
+  /* Zoom the image inside its frame, so the hover target itself never moves */
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    &:hover img {
+      transform: scale(1.02);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:active .frame {
+      transform: scale(0.98);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    & .overlay {
+      transform: none;
+      transition: opacity var(--duration-hover) ease;
     }
   }
 }

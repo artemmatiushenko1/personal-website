@@ -10,6 +10,7 @@ import { sendEmail } from 'lib/api';
 import { useState } from 'react';
 import { useEffect } from 'react';
 import { motion, useAnimationControls } from 'motion/react';
+import { easeOutExpo } from 'styles/animations/easings';
 
 const SendButtonText = {
   Initial: 'Send',
@@ -37,7 +38,7 @@ const sendButtonVariants = {
     },
   },
   transition: {
-    default: { ease: 'linear' },
+    default: { duration: 0.25, ease: easeOutExpo },
   },
 };
 

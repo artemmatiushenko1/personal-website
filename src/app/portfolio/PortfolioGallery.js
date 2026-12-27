@@ -7,6 +7,16 @@ import Container from 'components/container';
 import Lightbox from 'yet-another-react-lightbox';
 import { Photo } from 'components/photo';
 import { getImageKitUrl } from 'src/utils';
+import { easeOutExpoCss, easeSheetCss } from 'styles/animations/easings';
+
+const lightboxAnimation = {
+  navigation: 300,
+  swipe: 500,
+  easing: {
+    navigation: easeOutExpoCss,
+    swipe: easeSheetCss,
+  },
+};
 
 const PortfolioGallery = ({ artworks }) => {
   const [lightboxIndex, setLightboxIndex] = useState(-1);
@@ -36,6 +46,7 @@ const PortfolioGallery = ({ artworks }) => {
         open={lightboxIndex >= 0}
         index={lightboxIndex}
         close={() => setLightboxIndex(-1)}
+        animation={lightboxAnimation}
         slides={artworks.map(({ imgUrl, name }) => ({
           src: getImageKitUrl(imgUrl, { quality: 90, format: 'auto' }),
           alt: name,

@@ -1,0 +1,9 @@
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+.fade {
+  animation: fadeIn 0.25s ease backwards;
+}

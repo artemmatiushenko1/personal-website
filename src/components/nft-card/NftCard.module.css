@@ -6,11 +6,6 @@
   display: flex;
   flex-direction: column;
   row-gap: 15px;
-  transition: transform 0.2s ease;
-
-  &:hover {
-    transform: translateY(-4px);
-  }
 }
 
 .imgContainer {
@@ -83,7 +78,9 @@
   font-size: 12px;
   text-decoration: none;
   line-height: 16px;
-  transition: 0.2s ease;
+  transition:
+    background-color var(--duration-hover) ease,
+    transform 0.15s var(--ease-out-quad);
 
   &:link,
   &:visited {
@@ -94,8 +91,10 @@
     background-color: var(--color-button-hover);
   }
 
-  &:active {
-    transform: translateY(4px);
+  @media (prefers-reduced-motion: no-preference) {
+    &:active {
+      transform: scale(0.97);
+    }
   }
 }
 

@@ -1,14 +1,15 @@
 'use client';
 
-import { motion } from 'motion/react';
-import { pageVariants } from 'styles/animations/pageVariants';
+import { usePathname } from 'next/navigation';
+import styles from './template.module.css';
 
-// Remounts on every navigation, so each page fades in
+// Remounts on every navigation, so each page fades in.
+// Home is skipped because its hero has its own entrance.
 const Template = ({ children }) => {
+  const pathname = usePathname();
+
   return (
-    <motion.div variants={pageVariants} initial="hidden" animate="visible">
-      {children}
-    </motion.div>
+    <div className={pathname === '/' ? undefined : styles.fade}>{children}</div>
   );
 };
 

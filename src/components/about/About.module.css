@@ -32,13 +32,14 @@
   align-self: center;
   margin-top: 40px;
 
-  & svg {
-    transition: 0.8s ease;
-  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    & svg {
+      transition: transform var(--duration-hover) var(--ease-out-expo);
+    }
 
-  &:hover svg {
-    transform-origin: center;
-    transform: rotate(360deg);
+    &:hover svg {
+      transform: rotate(45deg);
+    }
   }
 }
 

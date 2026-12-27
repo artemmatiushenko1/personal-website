@@ -4,7 +4,6 @@ import { useState, useEffect } from 'react';
 import NavLink from 'components/nav-link/NavLink';
 import useMediaQuery from 'src/hooks/useMediaQuery';
 import { usePathname } from 'next/navigation';
-import { motion } from 'motion/react';
 import breakpoints from 'theme/breakpoints';
 
 const routes = [
@@ -35,12 +34,7 @@ const Navigation = () => {
   };
 
   return (
-    <motion.header
-      className={styles.header}
-      initial={{ y: '-100%', x: '-50%', opacity: 0 }}
-      animate={{ y: 0, x: '-50%', opacity: 1 }}
-      transition={{ duration: 1 }}
-    >
+    <header className={styles.header}>
       <div className={styles.navContainer}>
         <nav className={styles.nav} data-visible={isNavVisible}>
           <ul className={styles.linksList}>
@@ -63,7 +57,7 @@ const Navigation = () => {
           </ul>
         </nav>
       </div>
-    </motion.header>
+    </header>
   );
 };
 
