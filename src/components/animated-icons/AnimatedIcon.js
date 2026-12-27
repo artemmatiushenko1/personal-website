@@ -1,6 +1,6 @@
 // Icons in this folder are adapted from https://lucide-animated.com.
 // They take `controls` from useAnimation() instead of handling hover
-// themselves, so several copies of an icon can play in sync.
+// themselves, so the parent decides when they play.
 const AnimatedIcon = ({ children }) => (
   <svg
     viewBox="0 0 24 24"

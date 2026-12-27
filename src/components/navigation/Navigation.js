@@ -29,19 +29,17 @@ const Navigation = () => {
     setSwatchIndex(activeIndex);
   }
 
-  // Shared by both copies of a tab's icon, so they stay identical under the clip
-  const iconControls = {
-    '/': useAnimation(),
-    '/portfolio': useAnimation(),
-    '/links': useAnimation(),
-  };
+  // One control for every icon, because only the active tab's icon is visible
+  const iconControls = useAnimation();
   const reducedMotion = useReducedMotion();
 
-  const playIcon = (path) => {
+  const playIcon = () => {
     if (!reducedMotion) {
-      iconControls[path].start('animate');
+      iconControls.start('animate');
     }
   };
+
+  const isActive = (path) => path === selectedPage;
 
   return (
     <header className={styles.header}>
@@ -51,23 +49,25 @@ const Navigation = () => {
           style={{ '--tab-count': routes.length, '--tab-index': swatchIndex }}
         >
           <ul className={styles.list}>
-            {routes.map(({ path, name, Icon }) => (
+            {routes.map(({ path, name }) => (
               <li key={path}>
                 <NavLink
                   href={path}
                   className={styles.tab}
-                  // Fires on hover, and on touch when the finger lands
-                  onPointerEnter={() => playIcon(path)}
-                  onNavigate={() => setSelectedPage(path)}
+                  data-active={isActive(path)}
+                  onPointerEnter={() => isActive(path) && playIcon()}
+                  onNavigate={() => {
+                    setSelectedPage(path);
+                    playIcon();
+                  }}
                 >
-                  <Icon controls={iconControls[path]} />
-                  {name}
+                  <span className={styles.label}>{name}</span>
                 </NavLink>
               </li>
             ))}
           </ul>
 
-          {/* A copy of the tabs in their active colors, clipped to one tab.
+          {/* A copy of the tabs in their active look, clipped to one tab.
               Moving the clip moves the swatch and recolors the text with it. */}
           <div
             className={styles.activeTabs}
@@ -75,9 +75,17 @@ const Navigation = () => {
             aria-hidden="true"
           >
             {routes.map(({ path, name, Icon }) => (
-              <span key={path} className={styles.tab}>
-                <Icon controls={iconControls[path]} />
-                {name}
+              <span
+                key={path}
+                className={styles.tab}
+                data-active={isActive(path)}
+              >
+                <span className={styles.label}>
+                  <span className={styles.icon}>
+                    <Icon controls={iconControls} />
+                  </span>
+                  {name}
+                </span>
               </span>
             ))}
           </div>

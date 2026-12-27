@@ -57,32 +57,71 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
   height: 36px;
-  padding: 0 20px;
+  padding: 0 26px;
   border-radius: 999px;
   font-size: 14px;
-  text-transform: uppercase;
   white-space: nowrap;
 
-  & svg {
-    flex-shrink: 0;
-    width: 16px;
-    height: 16px;
+  @media (max-width: 700px) {
+    height: 46px;
+    padding: 0 16px;
+    font-size: 12px;
+  }
+}
+
+/* The active label steps aside for its icon, in time with the swatch. Both
+   copies of the label move together, so the text lines up under the clip. */
+.label {
+  --icon-size: 16px;
+  --icon-gap: 8px;
+
+  position: relative;
+  transition: transform 0.3s var(--ease-in-out-cubic);
+
+  [data-active='true'] > & {
+    transform: translateX(calc((var(--icon-size) + var(--icon-gap)) / 2));
   }
 
   /* Icon above the label, so three tabs fit on a small phone */
   @media (max-width: 700px) {
-    flex-direction: column;
-    gap: 3px;
-    height: 46px;
-    padding: 0 16px;
-    font-size: 11px;
+    --icon-size: 18px;
+    --icon-gap: 2px;
 
-    & svg {
-      width: 18px;
-      height: 18px;
+    [data-active='true'] > & {
+      transform: translateY(calc((var(--icon-size) + var(--icon-gap)) / 2));
     }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.icon {
+  position: absolute;
+  top: calc(50% - var(--icon-size) / 2);
+  right: calc(100% + var(--icon-gap));
+  width: var(--icon-size);
+  height: var(--icon-size);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+
+  [data-active='true'] & {
+    opacity: 1;
+  }
+
+  & svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  @media (max-width: 700px) {
+    top: auto;
+    right: auto;
+    bottom: calc(100% + var(--icon-gap));
+    left: calc(50% - var(--icon-size) / 2);
   }
 }
 
