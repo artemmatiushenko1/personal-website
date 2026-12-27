@@ -2,6 +2,8 @@
 
 import styles from './Intro.module.css';
 import { RoundedButton } from 'components/rounded-button';
+import { EdgeDispersion } from 'components/edge-dispersion';
+import { PhotoCarousel } from 'components/photo-carousel';
 import { Section } from 'components/section';
 import MouseIcon from 'public/icons/icon-mouse.svg';
 
@@ -12,19 +14,16 @@ const Intro = () => {
 
   return (
     <Section className={styles.section}>
-      <div className={styles.photoWrapper}>
-        <img
-          src="/images/home-image.jpg"
-          alt="Artem Matiushenko self portrait inspired by Sweet tooth"
-        />
-      </div>
+      <PhotoCarousel />
+      {/* Stays put, so cards come into focus as they move inward */}
+      <EdgeDispersion />
       <div className={styles.textWrapper}>
         <h1 className={styles.title}>
           <span>Artem </span>
           <span>Matiushenko</span>
         </h1>
         <p className={styles.description}>
-          photographer & digital artist <span>from Ukraine</span>
+          Photographer & digital artist from Ukraine
         </p>
       </div>
       <div className={styles.buttonBox}>

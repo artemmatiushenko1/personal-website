@@ -4,13 +4,6 @@
   }
 }
 
-@keyframes settle {
-  from {
-    opacity: 0;
-    scale: 1.05;
-  }
-}
-
 @keyframes riseLarge {
   from {
     opacity: 0;
@@ -37,48 +30,33 @@
 
 .section {
   height: 100vh;
+  height: 100svh;
   display: flex;
+  flex-direction: column;
+  align-items: center;
   position: relative;
+  /* Hides the lower part of the carousel wheel */
   overflow: hidden;
-}
-
-.photoWrapper {
-  flex: 50%;
-  overflow: hidden;
-
-  & img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    animation: fadeIn 1s var(--ease-out-expo) backwards;
-
-    @media (prefers-reduced-motion: no-preference) {
-      animation-name: settle;
-    }
-  }
+  padding: 96px 0 40px;
 }
 
 .textWrapper {
-  flex: 50%;
+  flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
-
-  @media (max-width: 700px) {
-    position: absolute;
-    bottom: 185px;
-    left: 0;
-    width: 100%;
-  }
+  padding: 0 20px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
 }
 
 .title {
   color: var(--color-text);
-  font-size: 64px;
+  font-size: clamp(40px, 7.5svh, 72px);
   font-weight: var(--font-weight-medium);
-  line-height: 108.38px;
-  margin-bottom: 18px;
-  text-align: center;
+  line-height: 1.15;
+  margin-bottom: 16px;
   animation: fadeIn 0.8s var(--ease-out-expo) backwards;
 
   @media (prefers-reduced-motion: no-preference) {
@@ -89,57 +67,31 @@
     display: block;
   }
 
-  @media (max-width: 1045px) {
-    word-wrap: break-word;
-    font-size: 55px;
-    line-height: 80px;
-  }
-
   @media (max-width: 700px) {
-    color: var(--color-text-on-photo);
-    text-shadow: 0 1px 12px rgb(0 0 0 / 0.6);
-    font-size: 45px;
-    line-height: 60px;
+    font-size: clamp(36px, 6svh, 45px);
   }
 }
 
 .description {
-  color: var(--color-text);
-  font-family: var(--font-secondary);
+  color: var(--color-text-muted);
   font-size: 18px;
-  line-height: 20.21px;
-  font-weight: var(--font-weight-regular);
-  text-align: center;
+  line-height: 1.4;
+  text-wrap: balance;
   animation: fadeIn 0.8s var(--ease-out-expo) 0.08s backwards;
 
   @media (prefers-reduced-motion: no-preference) {
     animation-name: riseSmall;
   }
 
-  @media (max-width: 1045px) {
-    font-size: 15px;
-
-    & span {
-      display: block;
-    }
-  }
-
   @media (max-width: 700px) {
-    color: var(--color-text-on-photo);
-    text-shadow: 0 1px 8px rgb(0 0 0 / 0.8);
+    font-size: 16px;
   }
 }
 
 .buttonBox {
-  position: absolute;
-  bottom: 50px;
-  left: 50%;
-  transform: translateX(-50%);
+  position: relative;
+  z-index: 1;
   animation: fadeIn 0.4s ease 0.3s backwards;
-
-  @media (max-width: 1045px) {
-    bottom: 80px;
-  }
 }
 
 .aboutButton {
