@@ -1,0 +1,253 @@
+.wrapper {
+  container-type: inline-size;
+  /* On the wrapper, because the ticket's mask would cut its own shadow off */
+  filter: drop-shadow(0 10px 24px rgb(0 0 0 / 0.14));
+
+  @media print {
+    /* A filter would turn the whole ticket into a blurry image in the PDF */
+    filter: none;
+  }
+}
+
+.ticket {
+  /* The ticket is drawn 1260 units wide and scales with its container */
+  --unit: calc(100cqw / 1260);
+  --notch: calc(22 * var(--unit));
+  --stub: calc(300 * var(--unit));
+  --padding: calc(48 * var(--unit));
+  --stub-color: #2f5597;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(375 * var(--unit)) 1fr var(--stub);
+  height: calc(500 * var(--unit));
+  background-color: var(--color-background);
+  border-radius: calc(20 * var(--unit));
+  overflow: hidden;
+  /* Cuts the notches: each layer covers one half of the ticket */
+  mask:
+    radial-gradient(
+        circle var(--notch) at calc(100% - var(--stub)) 0,
+        transparent 98%,
+        #000
+      )
+      top / 100% 51% no-repeat,
+    radial-gradient(
+        circle var(--notch) at calc(100% - var(--stub)) 100%,
+        transparent 98%,
+        #000
+      )
+      bottom / 100% 51% no-repeat;
+
+  @media print {
+    /* Paper is white, so white circles do the job and the PDF stays sharp */
+    mask: none;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      z-index: 1;
+      right: calc(var(--stub) - var(--notch));
+      width: calc(2 * var(--notch));
+      height: calc(2 * var(--notch));
+      border-radius: 50%;
+      background-color: #fff;
+    }
+
+    &::before {
+      top: calc(-1 * var(--notch));
+    }
+
+    &::after {
+      bottom: calc(-1 * var(--notch));
+    }
+  }
+}
+
+.photo {
+  position: relative;
+
+  & img {
+    object-fit: cover;
+    object-position: 50% 60%;
+  }
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--padding);
+}
+
+.kind {
+  color: var(--color-text-muted);
+  font-size: max(12px, 18 * var(--unit));
+}
+
+.session {
+  /* Breaks "One photo session" into two lines */
+  max-width: 6em;
+  margin-top: calc(16 * var(--unit));
+  font-size: calc(72 * var(--unit));
+  font-weight: var(--font-weight-medium);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.details {
+  display: flex;
+  gap: calc(56 * var(--unit));
+  margin-top: auto;
+
+  & dt {
+    color: var(--color-text-muted);
+    font-size: max(12px, 16 * var(--unit));
+  }
+
+  & dd {
+    margin-top: 4px;
+    font-size: max(14px, 22 * var(--unit));
+    font-weight: var(--font-weight-medium);
+    overflow-wrap: anywhere;
+  }
+}
+
+.stub {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--padding);
+  background-color: var(--stub-color);
+  color: var(--color-text-on-photo);
+
+  /* The tear line */
+  &::before {
+    content: '';
+    position: absolute;
+    left: -1px;
+    top: calc(1.6 * var(--notch));
+    bottom: calc(1.6 * var(--notch));
+    border-left: max(2px, 4 * var(--unit)) dotted var(--color-background);
+  }
+}
+
+.qr {
+  padding: calc(20 * var(--unit));
+  background-color: #fff;
+  border-radius: calc(10 * var(--unit));
+
+  & svg {
+    display: block;
+    width: 100%;
+  }
+}
+
+.code {
+  font-size: max(13px, 22 * var(--unit));
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+
+.author {
+  margin-top: 4px;
+  font-size: max(11px, 16 * var(--unit));
+  white-space: nowrap;
+}
+
+/* Upright on phones. Only on screen, so a PDF saved there is still wide */
+@media screen and (max-width: 700px) {
+  .wrapper {
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .ticket {
+    --notch: 11px;
+    --stub: 152px;
+    --padding: 24px;
+
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto var(--stub);
+    height: auto;
+    border-radius: 16px;
+    mask:
+      radial-gradient(
+          circle var(--notch) at 0 calc(100% - var(--stub)),
+          transparent 98%,
+          #000
+        )
+        left / 51% 100% no-repeat,
+      radial-gradient(
+          circle var(--notch) at 100% calc(100% - var(--stub)),
+          transparent 98%,
+          #000
+        )
+        right / 51% 100% no-repeat;
+  }
+
+  .photo {
+    aspect-ratio: 1;
+
+    & img {
+      object-position: 50% 75%;
+    }
+  }
+
+  .session {
+    margin-top: 8px;
+    font-size: 40px;
+  }
+
+  .details {
+    gap: 32px;
+    margin-top: 32px;
+
+    & dt {
+      font-size: 13px;
+    }
+
+    & dd {
+      font-size: 16px;
+    }
+  }
+
+  .kind {
+    font-size: 14px;
+  }
+
+  .stub {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 20px;
+
+    &::before {
+      top: -1px;
+      bottom: auto;
+      left: 20px;
+      right: 20px;
+      border-left: none;
+      border-top: 3px dotted var(--color-background);
+    }
+  }
+
+  .qr {
+    flex-shrink: 0;
+    width: 104px;
+    padding: 10px;
+    border-radius: 8px;
+  }
+
+  .code {
+    font-size: 18px;
+  }
+
+  .author {
+    font-size: 13px;
+  }
+}
