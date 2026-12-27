@@ -1,0 +1,54 @@
+@keyframes spin {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+/* Everything scales from the card width */
+.carousel {
+  --card-width: min(27svh, max(17vw, 200px));
+  --card-height: calc(var(--card-width) * 4 / 3);
+  --wheel-radius: calc(var(--card-width) * 3.6);
+
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
+  height: var(--card-height);
+}
+
+/* A zero-size point at the center of the wheel, so rotating it turns the ring */
+.wheel {
+  position: absolute;
+  top: calc(var(--card-height) / 2 + var(--wheel-radius));
+  left: 50%;
+  width: 0;
+  height: 0;
+  list-style: none;
+
+  /* About 7s per card. Linear, because a constant motion has no start or end. */
+  @media (prefers-reduced-motion: no-preference) {
+    animation: spin 120s linear infinite;
+    will-change: transform;
+  }
+}
+
+.card {
+  position: absolute;
+  top: calc(var(--card-height) / -2);
+  left: calc(var(--card-width) / -2);
+  width: var(--card-width);
+  height: var(--card-height);
+  border-radius: calc(var(--card-width) * 0.09);
+  overflow: hidden;
+  background-color: var(--color-surface);
+  box-shadow: 0 8px 30px rgb(0 0 0 / 0.14);
+  transform: rotate(calc(360deg / var(--card-count) * var(--index)))
+    translateY(calc(var(--wheel-radius) * -1));
+
+  & img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}

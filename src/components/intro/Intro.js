@@ -2,6 +2,7 @@
 
 import styles from './Intro.module.css';
 import { RoundedButton } from 'components/rounded-button';
+import { PhotoCarousel } from 'components/photo-carousel';
 import { Section } from 'components/section';
 import MouseIcon from 'public/icons/icon-mouse.svg';
 
@@ -12,12 +13,7 @@ const Intro = () => {
 
   return (
     <Section className={styles.section}>
-      <div className={styles.photoWrapper}>
-        <img
-          src="/images/home-image.jpg"
-          alt="Artem Matiushenko self portrait inspired by Sweet tooth"
-        />
-      </div>
+      <PhotoCarousel />
       <div className={styles.textWrapper}>
         <h1 className={styles.title}>
           <span>Artem </span>
