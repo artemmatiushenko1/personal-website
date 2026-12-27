@@ -23,7 +23,7 @@ const Intro = () => {
           <span>Matiushenko</span>
         </h1>
         <p className={styles.description}>
-          photographer & digital artist <span>from Ukraine</span>
+          Photographer & digital artist from Ukraine
         </p>
       </div>
       <div className={styles.buttonBox}>

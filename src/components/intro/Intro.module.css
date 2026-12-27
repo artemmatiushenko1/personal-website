@@ -45,6 +45,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
+  padding: 0 20px;
   text-align: center;
   position: relative;
   z-index: 1;
@@ -72,22 +73,18 @@
 }
 
 .description {
-  color: var(--color-text);
-  font-family: var(--font-secondary);
+  color: var(--color-text-muted);
   font-size: 18px;
-  line-height: 1.2;
+  line-height: 1.4;
+  text-wrap: balance;
   animation: fadeIn 0.8s var(--ease-out-expo) 0.08s backwards;
 
   @media (prefers-reduced-motion: no-preference) {
     animation-name: riseSmall;
   }
 
-  @media (max-width: 1045px) {
-    font-size: 15px;
-
-    & span {
-      display: block;
-    }
+  @media (max-width: 700px) {
+    font-size: 16px;
   }
 }
 
