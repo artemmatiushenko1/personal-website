@@ -1,9 +1,9 @@
 @layer base, primitives;
 
 :root {
-  --color-white: #fff;
+  --color-white: #000;
   --color-black: #000;
-  --color-primary: #202020;
+  --color-primary: #fff;
   --color-primary-contrast: #fff;
   --color-error: #d35400;
   --color-gray-500: #c2c2c2;
