@@ -4,7 +4,8 @@ import { formatDate } from 'utils/formatDate';
 import QrCode from './QrCode';
 import styles from './GiftTicket.module.css';
 
-const GIFT_URL = 'https://www.artem-matiushenko.com/gift';
+// Printed tickets can't be corrected, so a missing variable must not break them
+const SITE_URL = process.env.SITE_URL || 'https://www.artem-matiushenko.com';
 
 const GiftTicket = ({ code, recipient, session, expiresAt }) => {
   return (
@@ -39,7 +40,7 @@ const GiftTicket = ({ code, recipient, session, expiresAt }) => {
         <div className={styles.stub}>
           <div className={styles.qr}>
             <QrCode
-              value={`${GIFT_URL}/${code}`}
+              value={new URL(`/gift/${code}`, SITE_URL).href}
               label="QR code that opens this certificate"
             />
           </div>
