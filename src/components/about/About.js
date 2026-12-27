@@ -1,9 +1,11 @@
+'use client';
+
 import Container from 'components/container';
 import { RoundedButton } from 'components/rounded-button';
 import { Section } from 'components/section';
 import styles from './About.module.css';
 import ExploreIcon from 'public/icons/icon-compass.svg';
-import { useRouter } from 'next/router';
+import { useRouter } from 'next/navigation';
 import { motion } from 'motion/react';
 import { getAge } from 'utils/getAge';
 

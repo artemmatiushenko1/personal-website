@@ -1,3 +1,5 @@
+'use client';
+
 import { cx } from 'utils/cx';
 import { Placeholder } from 'components/placeholder';
 import NextImage from 'next/image';

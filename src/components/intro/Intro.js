@@ -1,3 +1,5 @@
+'use client';
+
 import styles from './Intro.module.css';
 import { RoundedButton } from 'components/rounded-button';
 import { Section } from 'components/section';

@@ -1,3 +1,5 @@
+'use client';
+
 import styles from './ContactForm.module.css';
 import { RoundedButton } from 'components/rounded-button';
 import SendIcon from 'public/icons/icon-send.svg';

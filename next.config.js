@@ -2,6 +2,12 @@
 module.exports = {
   reactStrictMode: true,
   transpilePackages: ['react-loader-spinner'],
+  // Firestore's gRPC client breaks when bundled into Server Components
+  serverExternalPackages: [
+    '@firebase/app',
+    '@firebase/firestore',
+    '@grpc/grpc-js',
+  ],
   images: {
     remotePatterns: [
       {

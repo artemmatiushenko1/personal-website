@@ -7,14 +7,16 @@ import logoYouTube from 'public/images/logo-youtube.png';
 import logoFilterGrade from 'public/images/logo-fg.png';
 import logoTwitter from 'public/images/logo-twitter.png';
 import LinkBox from 'components/link-box/LinkBox';
-import Head from 'next/head';
-import { motion } from 'motion/react';
-import { pageVariants } from 'styles/animations/pageVariants';
+import { createMetadata } from 'utils/createMetadata';
 
-const metadata = {
+export const metadata = createMetadata({
+  title: 'Links - Artem Matiushenko',
   description:
     'Useful social media links (instagram, twitter, youtube, tiktok), nft, lightroom presets and other resourses by Artem Matiushenko',
-};
+  keywords:
+    'Artem Matiushenko, artemko, Ukraine, photographer, portfolio, артем матюшенко, nft, links, social media, presets',
+  path: '/links',
+});
 
 const links = [
   {
@@ -51,47 +53,23 @@ const links = [
 
 const Links = () => {
   return (
-    <motion.div
-      variants={pageVariants}
-      initial="hidden"
-      animate="visible"
-      exit="exit"
-    >
-      <Head>
-        <title>Links - Artem Matiushenko</title>
-        <link rel="canonical" href="https://www.artem-matiushenko.com/links" />
-        <meta name="description" content={metadata.description} />
-        <meta
-          name="keywords"
-          content="Artem Matiushenko, artemko, Ukraine, photographer, portfolio, артем матюшенко, nft, links, social media, presets"
-        />
-        <meta property="og:title" content="Links - Artem Matiushenko" />
-        <meta property="og:description" content={metadata.description} />
-        <meta name="twitter:title" content="Links - Artem Matiushenko" />
-        <meta name="twitter:description" content={metadata.description} />
-        <meta
-          name="twitter:url"
-          content="https://www.artem-matiushenko.com/links"
-        />
-      </Head>
-      <Section className={styles.section}>
-        <Container>
-          <div className={styles.grid}>
-            {links.map(({ title, desc, url, img }) => {
-              return (
-                <LinkBox
-                  key={title}
-                  img={img}
-                  title={title}
-                  desc={desc}
-                  url={url}
-                />
-              );
-            })}
-          </div>
-        </Container>
-      </Section>
-    </motion.div>
+    <Section className={styles.section}>
+      <Container>
+        <div className={styles.grid}>
+          {links.map(({ title, desc, url, img }) => {
+            return (
+              <LinkBox
+                key={title}
+                img={img}
+                title={title}
+                desc={desc}
+                url={url}
+              />
+            );
+          })}
+        </div>
+      </Container>
+    </Section>
   );
 };
 

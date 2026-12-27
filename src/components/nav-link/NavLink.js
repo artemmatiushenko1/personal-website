@@ -1,7 +1,7 @@
 import { cx } from 'utils/cx';
 import styles from './NavLink.module.css';
 import Link from 'next/link';
-import { useRouter } from 'next/router';
+import { usePathname } from 'next/navigation';
 
 const NavLink = ({
   href,
@@ -11,7 +11,7 @@ const NavLink = ({
   title,
   className,
 }) => {
-  const { pathname } = useRouter();
+  const pathname = usePathname();
   const isActive = exact ? pathname === href : pathname.startsWith(href);
 
   return (

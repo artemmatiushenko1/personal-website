@@ -3,7 +3,7 @@ import styles from './Navigation.module.css';
 import { useState, useEffect } from 'react';
 import NavLink from 'components/nav-link/NavLink';
 import useMediaQuery from 'src/hooks/useMediaQuery';
-import { useRouter } from 'next/router';
+import { usePathname } from 'next/navigation';
 import { motion } from 'motion/react';
 import breakpoints from 'theme/breakpoints';
 
@@ -16,7 +16,7 @@ const routes = [
 const Navigation = () => {
   const isTablet = useMediaQuery(`(max-width: ${breakpoints.medium})`);
   const [isNavVisible, setIsNavVisible] = useState(false);
-  const { pathname } = useRouter();
+  const pathname = usePathname();
   const [selectedPage, setSelectedPage] = useState(pathname);
 
   useEffect(() => {
