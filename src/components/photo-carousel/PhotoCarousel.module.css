@@ -1,6 +1,17 @@
-@keyframes spin {
+/* Speeds up from rest over 3deg, then hands over to spin at the same speed */
+@keyframes spinUp {
   to {
-    transform: rotate(-360deg);
+    transform: rotate(-3deg);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(-3deg);
+  }
+
+  to {
+    transform: rotate(-363deg);
   }
 }
 
@@ -27,7 +38,13 @@
 
   /* About 7s per card. Linear, because a constant motion has no start or end. */
   @media (prefers-reduced-motion: no-preference) {
-    animation: spin 120s linear infinite;
+    --spin-delay: 0.2s;
+
+    /* The curve is t squared, so it ends at exactly the speed of spin:
+       2 * 3deg / 2s = 360deg / 120s. Change these numbers together. */
+    animation:
+      spinUp 2s cubic-bezier(0.333, 0, 0.667, 0.333) var(--spin-delay),
+      spin 120s linear calc(var(--spin-delay) + 2s) infinite;
     will-change: transform;
   }
 }
