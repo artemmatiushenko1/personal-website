@@ -9,7 +9,7 @@ const Spinner = () => {
         height={40}
         width={40}
         strokeWidth={3}
-        color="#000"
+        color="var(--color-text)"
         secondaryColor="transparent"
       />
     </div>

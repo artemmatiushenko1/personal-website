@@ -1,13 +1,26 @@
 @layer base, primitives;
 
 :root {
-  --color-white: #000;
-  --color-black: #000;
-  --color-primary: #fff;
-  --color-primary-contrast: #fff;
-  --color-error: #d35400;
-  --color-gray-500: #c2c2c2;
-  --color-muted: #707070;
+  /* Page */
+  --color-background: #fff;
+  --color-surface: rgb(0 0 0 / 0.05);
+  --color-border: rgb(0 0 0 / 0.1);
+  --color-text: #000;
+  --color-text-muted: #707070;
+
+  /* Buttons */
+  --color-button: #000;
+  --color-button-hover: #333;
+  --color-button-text: #fff;
+  --color-button-text-disabled: #c2c2c2;
+
+  /* Content that sits on top of photos */
+  --color-overlay: rgb(255 255 255 / 0.85);
+  --color-text-on-photo: #fff;
+
+  /* States */
+  --color-error: #b84600;
+  --color-success: #1e8449;
   --color-selection: #2a99d1;
 
   --font-primary: 'Jost', sans-serif;
@@ -43,8 +56,8 @@
     height: 100%;
     font-family: var(--font-primary);
     font-weight: var(--font-weight-regular);
-    background-color: var(--color-primary);
-    color: var(--color-primary-contrast);
+    background-color: var(--color-background);
+    color: var(--color-text);
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -55,12 +68,12 @@
     }
 
     &::-webkit-scrollbar-thumb {
-      background: var(--color-white);
+      background: var(--color-text);
       border-radius: 10px;
     }
 
     &::-webkit-scrollbar-track {
-      background: var(--color-primary);
+      background: var(--color-background);
     }
   }
 

@@ -18,7 +18,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: '#202020',
+  themeColor: '#ffffff',
 };
 
 const RootLayout = ({ children }) => {

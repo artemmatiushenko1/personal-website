@@ -1,6 +1,6 @@
 .box {
   display: inline-block;
-  background-color: rgb(255 255 255 / 0.4);
+  background-color: var(--color-surface);
   border-radius: 100px;
   padding: 10px;
   transition: transform 0.2s ease;
@@ -24,14 +24,13 @@
 }
 
 .title {
-  color: var(--color-white);
+  color: var(--color-text);
   font-size: 15px;
   font-weight: var(--font-weight-regular);
 }
 
 .desc {
-  color: var(--color-white);
-  opacity: 0.5;
+  color: var(--color-text-muted);
   font-size: 10px;
   text-overflow: ellipsis;
   max-width: 200px;

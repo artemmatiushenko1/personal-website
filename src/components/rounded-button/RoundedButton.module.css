@@ -1,17 +1,17 @@
 @layer primitives {
   .button {
-    background-color: rgb(255 255 255 / 0.3);
-    backdrop-filter: blur(15px);
+    background-color: var(--color-button);
     border-radius: 200px;
     border: none;
     font-family: var(--font-primary);
-    color: var(--color-white);
+    color: var(--color-button-text);
     display: flex;
     align-items: center;
     padding: 11.5px 23px;
     font-size: 14px;
     line-height: 16px;
     transition:
+      background-color 0.2s ease,
       transform 0.2s ease,
       opacity 0.2s ease;
 
@@ -25,10 +25,13 @@
       cursor: pointer;
     }
 
+    &:hover:not(:disabled) {
+      background-color: var(--color-button-hover);
+    }
+
     &:disabled {
       opacity: 0.9;
-      color: var(--color-gray-500);
-      stroke: var(--color-gray-500);
+      color: var(--color-button-text-disabled);
     }
   }
 }

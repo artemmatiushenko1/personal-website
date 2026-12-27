@@ -41,6 +41,6 @@
 }
 
 .email {
-  color: var(--color-muted);
+  color: var(--color-text-muted);
   margin-top: 10px;
 }

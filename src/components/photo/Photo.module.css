@@ -3,7 +3,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-primary);
+  color: var(--color-text);
   font-size: 14px;
   width: 80px;
   border-top-right-radius: 5px;
@@ -13,7 +13,7 @@
   transform: translateY(100%);
   opacity: 0;
   left: 10px;
-  background-color: var(--color-white);
+  background-color: var(--color-overlay);
   transition: transform 0.2s ease;
   z-index: 100;
 

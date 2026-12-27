@@ -20,6 +20,8 @@
 }
 
 .input {
+  background-color: var(--color-background);
+  color: var(--color-text);
   border: none;
   outline: none;
   padding: 10px 15px;

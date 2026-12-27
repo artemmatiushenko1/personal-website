@@ -10,7 +10,7 @@
 }
 
 .text {
-  color: var(--color-primary-contrast);
+  color: var(--color-text);
   font-size: 16px;
   max-width: 900px;
   padding: 0px 80px;
@@ -28,8 +28,6 @@
 
 .exploreButton {
   font-size: 16px;
-  background-color: var(--color-white);
-  color: var(--color-black);
   align-self: center;
   margin-top: 40px;
 

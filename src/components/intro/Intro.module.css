@@ -40,7 +40,7 @@
 }
 
 .title {
-  color: var(--color-white);
+  color: var(--color-text);
   font-size: 64px;
   font-weight: var(--font-weight-medium);
   line-height: 108.38px;
@@ -58,13 +58,15 @@
   }
 
   @media (max-width: 700px) {
+    color: var(--color-text-on-photo);
+    text-shadow: 0 1px 12px rgb(0 0 0 / 0.6);
     font-size: 45px;
     line-height: 60px;
   }
 }
 
 .description {
-  color: var(--color-white);
+  color: var(--color-text);
   font-family: var(--font-secondary);
   font-size: 18px;
   line-height: 20.21px;
@@ -77,6 +79,11 @@
     & span {
       display: block;
     }
+  }
+
+  @media (max-width: 700px) {
+    color: var(--color-text-on-photo);
+    text-shadow: 0 1px 8px rgb(0 0 0 / 0.8);
   }
 }
 
@@ -92,23 +99,11 @@
 }
 
 .aboutButton {
-  background-color: var(--color-primary);
-  backdrop-filter: none;
   width: 47px;
   height: 47px;
   padding: 0;
   align-items: center;
   justify-content: center;
-
-  &:hover {
-    background-color: var(--color-white);
-    transition: background-color 0.5s;
-
-    & path {
-      fill: var(--color-primary);
-      transition: fill 0.2s;
-    }
-  }
 
   & svg {
     margin: 0;

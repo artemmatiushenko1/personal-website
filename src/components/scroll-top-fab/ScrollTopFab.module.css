@@ -5,12 +5,12 @@
 
 .box {
   position: fixed;
-  background-color: var(--color-primary);
+  background-color: var(--color-button);
   border: none;
   width: 45px;
   height: 45px;
   border-radius: 50%;
-  color: var(--color-white);
+  color: var(--color-button-text);
   right: 35px;
   bottom: 45px;
   cursor: pointer;
@@ -22,8 +22,7 @@
   transition: 0.2s ease;
 
   &:hover {
-    backdrop-filter: blur(20px);
-    background-color: rgb(255 255 255 / 0.1);
+    background-color: var(--color-button-hover);
   }
 
   &.hidden {
