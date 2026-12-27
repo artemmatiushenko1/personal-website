@@ -57,6 +57,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   height: 36px;
   padding: 0 20px;
   border-radius: 999px;
@@ -64,9 +65,24 @@
   text-transform: uppercase;
   white-space: nowrap;
 
+  & svg {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Icon above the label, so three tabs fit on a small phone */
   @media (max-width: 700px) {
-    padding: 0 10px;
-    font-size: 13px;
+    flex-direction: column;
+    gap: 3px;
+    height: 46px;
+    padding: 0 16px;
+    font-size: 11px;
+
+    & svg {
+      width: 18px;
+      height: 18px;
+    }
   }
 }
 
@@ -75,7 +91,7 @@
   text-decoration: none;
   transition: background-color var(--duration-hover) ease;
 
-  /* 36px + 4px above and below = 44px tap area */
+  /* Extends over the bar's 4px edge, so the tap area is at least 44px */
   &::before {
     content: '';
     position: absolute;

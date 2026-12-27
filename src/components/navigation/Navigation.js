@@ -1,12 +1,14 @@
 import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
+import { useAnimation, useReducedMotion } from 'motion/react';
 import NavLink from 'components/nav-link/NavLink';
+import { GalleryIcon, HomeIcon, LinkIcon } from 'components/animated-icons';
 import styles from './Navigation.module.css';
 
 const routes = [
-  { path: '/', name: 'Home' },
-  { path: '/portfolio', name: 'Portfolio' },
-  { path: '/links', name: 'Links' },
+  { path: '/', name: 'Home', Icon: HomeIcon },
+  { path: '/portfolio', name: 'Portfolio', Icon: GalleryIcon },
+  { path: '/links', name: 'Links', Icon: LinkIcon },
 ];
 
 const Navigation = () => {
@@ -27,6 +29,20 @@ const Navigation = () => {
     setSwatchIndex(activeIndex);
   }
 
+  // Shared by both copies of a tab's icon, so they stay identical under the clip
+  const iconControls = {
+    '/': useAnimation(),
+    '/portfolio': useAnimation(),
+    '/links': useAnimation(),
+  };
+  const reducedMotion = useReducedMotion();
+
+  const playIcon = (path) => {
+    if (!reducedMotion) {
+      iconControls[path].start('animate');
+    }
+  };
+
   return (
     <header className={styles.header}>
       <nav className={styles.nav}>
@@ -35,13 +51,16 @@ const Navigation = () => {
           style={{ '--tab-count': routes.length, '--tab-index': swatchIndex }}
         >
           <ul className={styles.list}>
-            {routes.map(({ path, name }) => (
+            {routes.map(({ path, name, Icon }) => (
               <li key={path}>
                 <NavLink
                   href={path}
                   className={styles.tab}
+                  // Fires on hover, and on touch when the finger lands
+                  onPointerEnter={() => playIcon(path)}
                   onNavigate={() => setSelectedPage(path)}
                 >
+                  <Icon controls={iconControls[path]} />
                   {name}
                 </NavLink>
               </li>
@@ -55,8 +74,9 @@ const Navigation = () => {
             data-visible={hasActiveTab}
             aria-hidden="true"
           >
-            {routes.map(({ path, name }) => (
+            {routes.map(({ path, name, Icon }) => (
               <span key={path} className={styles.tab}>
+                <Icon controls={iconControls[path]} />
                 {name}
               </span>
             ))}
