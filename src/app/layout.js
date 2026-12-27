@@ -32,7 +32,7 @@ const RootLayout = ({ children }) => {
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Abel&family=Courier+Prime&family=Jost:wght@400;600&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Abel&family=Courier+Prime&family=Inter:wght@400;600&display=swap"
           rel="stylesheet"
         />
       </head>

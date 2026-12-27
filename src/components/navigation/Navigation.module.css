@@ -35,6 +35,10 @@
   padding: 6px 24px 10px;
   border-radius: 200px;
   background-color: var(--color-overlay);
+
+  @media (max-width: 700px) {
+    column-gap: 40px;
+  }
 }
 
 .listItem {
