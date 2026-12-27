@@ -7,16 +7,21 @@ import Container from 'components/container';
 import Lightbox from 'yet-another-react-lightbox';
 import { Photo } from 'components/photo';
 import { getImageKitUrl } from 'src/utils';
-import { easeOutExpoCss, easeSheetCss } from 'styles/animations/easings';
+import { easeOutQuadCss } from 'styles/animations/easings';
 
+// Photos cross the whole screen, so a steeper curve or a shorter duration makes
+// them skip hundreds of pixels per frame and flicker
 const lightboxAnimation = {
-  navigation: 300,
+  navigation: 400,
   swipe: 500,
   easing: {
-    navigation: easeOutExpoCss,
-    swipe: easeSheetCss,
+    navigation: easeOutQuadCss,
+    swipe: easeOutQuadCss,
   },
 };
+
+// No gap between slides, so the screen never goes blank between two photos
+const lightboxCarousel = { spacing: 0 };
 
 const PortfolioGallery = ({ artworks }) => {
   const [lightboxIndex, setLightboxIndex] = useState(-1);
@@ -47,6 +52,7 @@ const PortfolioGallery = ({ artworks }) => {
         index={lightboxIndex}
         close={() => setLightboxIndex(-1)}
         animation={lightboxAnimation}
+        carousel={lightboxCarousel}
         slides={artworks.map(({ imgUrl, name }) => ({
           src: getImageKitUrl(imgUrl, { quality: 90, format: 'auto' }),
           alt: name,
