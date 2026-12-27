@@ -3,10 +3,20 @@
   background-color: var(--color-surface);
   border-radius: 100px;
   padding: 10px;
-  transition: transform 0.2s ease;
+  transition:
+    background-color var(--duration-hover) ease,
+    transform 0.15s var(--ease-out-quad);
 
-  &:hover {
-    transform: translateY(-2px);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background-color: var(--color-surface-hover);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:active {
+      transform: scale(0.98);
+    }
   }
 }
 

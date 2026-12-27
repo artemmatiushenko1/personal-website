@@ -12,6 +12,7 @@
 .text {
   color: var(--color-text);
   font-size: 16px;
+  line-height: 1.6;
   max-width: 900px;
   padding: 0px 80px;
   margin: 0 auto;
@@ -31,13 +32,14 @@
   align-self: center;
   margin-top: 40px;
 
-  & svg {
-    transition: 0.8s ease;
-  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    & svg {
+      transition: transform var(--duration-hover) var(--ease-out-expo);
+    }
 
-  &:hover svg {
-    transform-origin: center;
-    transform: rotate(360deg);
+    &:hover svg {
+      transform: rotate(45deg);
+    }
   }
 }
 

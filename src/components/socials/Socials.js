@@ -1,10 +1,10 @@
+import { cx } from 'utils/cx';
 import { IconButton } from 'components/icon-button';
 import TwitterIcon from 'public/icons/icon-twitter.svg';
 import InstagramIcon from 'public/icons/icon-instagram.svg';
 import TikTokIcon from 'public/icons/icon-tiktok.svg';
 import YouTubeIcon from 'public/icons/icon-youtube.svg';
 import styles from './Socials.module.css';
-import { motion } from 'motion/react';
 
 const LINKS = [
   {
@@ -29,19 +29,13 @@ const LINKS = [
   },
 ];
 
-const Socials = () => {
+const Socials = ({ hidden }) => {
   return (
-    <motion.div
-      className={styles.wrapper}
-      key="socials"
-      initial={{ x: '-400%', y: '-50%', opacity: 0 }}
-      animate={{ x: 0, y: '-50%', opacity: 1 }}
-      transition={{ duration: 1 }}
-    >
+    <div className={cx(styles.wrapper, hidden && styles.hidden)}>
       {LINKS.map(({ icon, link, name }) => (
         <IconButton href={link} icon={icon} key={name} title={name} />
       ))}
-    </motion.div>
+    </div>
   );
 };
 

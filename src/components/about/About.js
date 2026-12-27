@@ -7,6 +7,7 @@ import styles from './About.module.css';
 import ExploreIcon from 'public/icons/icon-compass.svg';
 import { useRouter } from 'next/navigation';
 import { motion } from 'motion/react';
+import { easeOutExpo } from 'styles/animations/easings';
 import { getAge } from 'utils/getAge';
 
 const About = () => {
@@ -23,9 +24,9 @@ const About = () => {
       <Container className={styles.container}>
         <motion.p
           className={styles.text}
-          initial={{ opacity: 0, y: 70 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1 }}
+          transition={{ duration: 0.7, ease: easeOutExpo }}
           viewport={{ once: true, amount: 0.01 }}
         >
           Hi, I am Artem Matiushenko or as most people know me - artemko,
@@ -51,9 +52,9 @@ const About = () => {
         </motion.p>
         <motion.div
           className={styles.buttonBox}
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.2 }}
+          transition={{ duration: 0.7, delay: 0.08, ease: easeOutExpo }}
           viewport={{ once: true, amount: 0.01 }}
         >
           <RoundedButton

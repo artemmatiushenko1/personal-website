@@ -1,10 +1,13 @@
-@keyframes toLeft {
-  0% {
-    width: 0;
+@keyframes fadeIn {
+  from {
+    opacity: 0;
   }
+}
 
-  100% {
-    width: 100%;
+@keyframes dropIn {
+  from {
+    opacity: 0;
+    translate: 0 -16px;
   }
 }
 
@@ -16,6 +19,11 @@
   z-index: 100;
   width: 100%;
   height: 70px;
+  animation: fadeIn 0.5s var(--ease-out-expo) backwards;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation-name: dropIn;
+  }
 }
 
 .navContainer {
@@ -35,6 +43,10 @@
   padding: 6px 24px 10px;
   border-radius: 200px;
   background-color: var(--color-overlay);
+
+  @media (max-width: 700px) {
+    column-gap: 40px;
+  }
 }
 
 .listItem {
@@ -47,38 +59,43 @@
     z-index: 10;
     text-decoration: none;
 
+    /* 23px + 10.5px above and below = 44px tap area */
+    &::before {
+      content: '';
+      position: absolute;
+      inset: -10.5px -10px;
+    }
+
     &:link,
     &:visited {
       color: var(--color-text);
     }
   }
 
-  &.selected::before {
+  &::after {
     content: '';
     position: absolute;
     background-color: var(--color-text);
     width: 100%;
     height: 2px;
-    right: 0;
-    bottom: -5px;
-    transition: 0.2s;
-    animation: toLeft 0.5s ease;
-  }
-
-  &::after {
-    content: '';
-    position: absolute;
-    background-color: var(--color-text);
-    width: 0;
-    height: 2px;
     left: 0;
     bottom: -5px;
-    transition: all 0.2s ease-in-out;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s var(--ease-out-expo);
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
   }
 
-  &:hover:not(.selected) {
-    &::after {
-      width: 100%;
+  &.selected::after {
+    transform: scaleX(1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover::after {
+      transform: scaleX(1);
     }
   }
 }

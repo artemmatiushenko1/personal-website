@@ -1,4 +1,5 @@
 .button {
+  position: relative;
   background-color: var(--color-overlay);
   color: var(--color-text);
   border: none;
@@ -10,21 +11,32 @@
   justify-content: center;
   cursor: pointer;
   transition:
-    color 0.2s ease,
-    background-color 0.2s ease;
+    color var(--duration-hover) ease,
+    background-color var(--duration-hover) ease,
+    transform 0.15s var(--ease-out-quad);
+
+  /* 30px + 7px on each side = 44px tap area */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -7px;
+  }
 
   & svg {
     width: 18px;
     height: auto;
-    transition: transform 0.2s ease-in;
   }
 
-  &:hover {
-    background-color: var(--color-button);
-    color: var(--color-button-text);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background-color: var(--color-button);
+      color: var(--color-button-text);
+    }
+  }
 
-    & svg {
-      transform: scale(0.85);
+  @media (prefers-reduced-motion: no-preference) {
+    &:active {
+      transform: scale(0.95);
     }
   }
 }
