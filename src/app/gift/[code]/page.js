@@ -22,11 +22,18 @@ const INCLUDED = ['1-hour outdoor session', 'Up to 30 edited photos'];
 const BOOKING_URL = 'https://www.instagram.com/_artemko/';
 
 // In the page rather than a stylesheet, so it only affects this page.
-// The paper has the ticket's proportions and shows nothing but the ticket.
+// The paper has the ticket's proportions, and is grey because the ticket's
+// notches would be invisible on white.
 const PRINT_STYLES = `
   @page { size: 210mm 83.4mm; margin: 0; }
   @media print {
-    html, body { height: auto; }
+    html, body {
+      --color-print-page: #ececec;
+      height: auto;
+      background: var(--color-print-page);
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
     body > :not(:has([data-print-area])) { display: none !important; }
   }
 `;

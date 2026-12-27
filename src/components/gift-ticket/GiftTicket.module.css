@@ -15,6 +15,7 @@
   --notch: calc(22 * var(--unit));
   --stub: calc(300 * var(--unit));
   --padding: calc(48 * var(--unit));
+  --radius: calc(20 * var(--unit));
   --stub-color: #2f5597;
 
   position: relative;
@@ -22,7 +23,7 @@
   grid-template-columns: calc(375 * var(--unit)) 1fr var(--stub);
   height: calc(500 * var(--unit));
   background-color: var(--color-background);
-  border-radius: calc(20 * var(--unit));
+  border-radius: var(--radius);
   overflow: hidden;
   /* Cuts the notches: each layer covers one half of the ticket */
   mask:
@@ -40,8 +41,10 @@
       bottom / 100% 51% no-repeat;
 
   @media print {
-    /* Paper is white, so white circles do the job and the PDF stays sharp */
+    /* A mask could blur the PDF, so circles in the page color stand in for it */
     mask: none;
+    /* Clipping the circles at the edge would leave a thin line across them */
+    overflow: visible;
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
 
@@ -54,7 +57,7 @@
       width: calc(2 * var(--notch));
       height: calc(2 * var(--notch));
       border-radius: 50%;
-      background-color: #fff;
+      background-color: var(--color-print-page, #fff);
     }
 
     &::before {
@@ -69,6 +72,11 @@
 
 .photo {
   position: relative;
+
+  @media print {
+    border-radius: var(--radius) 0 0 var(--radius);
+    overflow: hidden;
+  }
 
   & img {
     object-fit: cover;
@@ -125,6 +133,10 @@
   background-color: var(--stub-color);
   color: var(--color-text-on-photo);
 
+  @media print {
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+
   /* The tear line */
   &::before {
     content: '';
@@ -170,11 +182,11 @@
     --notch: 11px;
     --stub: 152px;
     --padding: 24px;
+    --radius: 16px;
 
     grid-template-columns: 1fr;
     grid-template-rows: auto auto var(--stub);
     height: auto;
-    border-radius: 16px;
     mask:
       radial-gradient(
           circle var(--notch) at 0 calc(100% - var(--stub)),

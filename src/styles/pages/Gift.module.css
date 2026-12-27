@@ -12,7 +12,11 @@
 
   @media print {
     min-height: 0;
+    /* One page tall, so the lower notch doesn't spill onto a second page */
+    height: 100vh;
+    overflow: hidden;
     padding: 0;
+    background: none;
   }
 }
 
