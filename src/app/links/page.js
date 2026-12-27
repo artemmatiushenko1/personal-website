@@ -7,6 +7,7 @@ import {
   TwitterIcon,
   YouTubeIcon,
 } from 'components/animated-icons';
+import { PageHeader } from 'components/page-header';
 import LinkBox from 'components/link-box/LinkBox';
 import { createMetadata } from 'utils/createMetadata';
 
@@ -54,7 +55,11 @@ const links = [
 const Links = () => {
   return (
     <Section className={styles.section}>
-      <Container>
+      <Container className={styles.container}>
+        <PageHeader
+          title="Links"
+          description="Social media and Lightroom presets"
+        />
         <div className={styles.grid}>
           {links.map(({ title, desc, url, Icon, color }) => {
             return (

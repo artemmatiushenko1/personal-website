@@ -6,13 +6,15 @@
   }
 }
 
+/* Two columns at most, so four links make an even grid */
+.container {
+  max-width: 820px;
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 40px;
-  /* Two columns at most, so four links make an even grid */
-  max-width: 820px;
-  margin: 0 auto;
   height: 100%;
   align-content: center;
   justify-content: center;

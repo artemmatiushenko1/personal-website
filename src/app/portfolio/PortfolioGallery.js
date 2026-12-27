@@ -5,6 +5,7 @@ import styles from 'src/styles/pages/Portfolio.module.css';
 import { Section } from 'components/section';
 import Container from 'components/container';
 import Lightbox from 'yet-another-react-lightbox';
+import { PageHeader } from 'components/page-header';
 import { Photo } from 'components/photo';
 import { getImageKitUrl } from 'src/utils';
 import { easeOutQuadCss } from 'styles/animations/easings';
@@ -23,12 +24,31 @@ const lightboxAnimation = {
 // No gap between slides, so the screen never goes blank between two photos
 const lightboxCarousel = { spacing: 0 };
 
+// For example "48 photos, 2018–2026"
+const getSummary = (artworks) => {
+  if (artworks.length === 0) {
+    return null;
+  }
+
+  const count = `${artworks.length} ${artworks.length === 1 ? 'photo' : 'photos'}`;
+  const years = artworks.map(({ year }) => Number(year)).filter(Boolean);
+  if (years.length === 0) {
+    return count;
+  }
+
+  const first = Math.min(...years);
+  const last = Math.max(...years);
+
+  return `${count}, ${first === last ? first : `${first}–${last}`}`;
+};
+
 const PortfolioGallery = ({ artworks }) => {
   const [lightboxIndex, setLightboxIndex] = useState(-1);
 
   return (
     <Section className={styles.section}>
       <Container>
+        <PageHeader title="Portfolio" description={getSummary(artworks)} />
         <div className={styles.grid}>
           {artworks.map(({ imgUrl, id, year, name }, i) => {
             return (
