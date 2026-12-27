@@ -1,7 +1,5 @@
 import { cx } from 'utils/cx';
 import styles from './Navigation.module.css';
-import LogoSvg from 'public/icons/logo.svg';
-import { HamburgerButton } from 'components/humburger-button';
 import { useState, useEffect } from 'react';
 import NavLink from 'components/nav-link/NavLink';
 import useMediaQuery from 'src/hooks/useMediaQuery';
@@ -44,12 +42,6 @@ const Navigation = () => {
       transition={{ duration: 1 }}
     >
       <div className={styles.navContainer}>
-        <NavLink href="/">
-          <LogoSvg className={styles.logo} />
-        </NavLink>
-        {isTablet ? (
-          <HamburgerButton isActive={isNavVisible} onClick={toggleHav} />
-        ) : null}
         <nav className={styles.nav} data-visible={isNavVisible}>
           <ul className={styles.linksList}>
             {routes.map(({ path, name }) => (

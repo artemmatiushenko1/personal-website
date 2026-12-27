@@ -24,40 +24,14 @@
   margin: 0 auto;
   width: 100%;
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
-
-  @media (max-width: 1280px) {
-    padding: 20px;
-  }
-
-  @media (max-width: 1045px) {
-    flex-direction: row-reverse;
-    padding: 15px 15px 10px 15px;
-  }
-
-  @media (max-width: 700px) {
-    padding: 10px;
-  }
-}
-
-.logo {
-  width: auto;
-  height: 20px;
-
-  @media (max-width: 700px) {
-    height: 19px;
-  }
 }
 
 .linksList {
   list-style: none;
   display: flex;
   column-gap: 60px;
-
-  @media (max-width: 1045px) {
-    flex-direction: column;
-  }
 }
 
 .listItem {
@@ -74,21 +48,6 @@
     &:visited {
       color: var(--color-white);
     }
-
-    @media (max-width: 1045px) {
-      padding: 10px;
-
-      &:link,
-      &:visited:not(:global(.active)) {
-        color: var(--color-white);
-      }
-
-      &:global(.active):link,
-      &:global(.active):visited {
-        color: var(--color-primary);
-        background-color: var(--color-white);
-      }
-    }
   }
 
   &.selected::before {
@@ -101,10 +60,6 @@
     bottom: -5px;
     transition: 0.2s;
     animation: toLeft 0.5s ease;
-
-    @media (max-width: 1045px) {
-      display: none;
-    }
   }
 
   &::after {
@@ -116,41 +71,11 @@
     left: 0;
     bottom: -5px;
     transition: all 0.2s ease-in-out;
-
-    @media (max-width: 1045px) {
-      display: none;
-    }
   }
 
   &:hover:not(.selected) {
     &::after {
       width: 100%;
-
-      @media (max-width: 1045px) {
-        left: -17px;
-        height: 80%;
-        width: 2px;
-      }
-    }
-  }
-}
-
-.nav {
-  @media (max-width: 1045px) {
-    position: fixed;
-    height: 100vh;
-    width: 60vw;
-    right: -100%;
-    top: 0;
-    background-color: rgb(32 32 32 / 0.7);
-    backdrop-filter: blur(20px);
-    padding: 30px;
-    padding-left: 45px;
-    padding-right: 0;
-    transition: right 0.5s ease-in-out;
-
-    &[data-visible='true'] {
-      right: 0;
     }
   }
 }
