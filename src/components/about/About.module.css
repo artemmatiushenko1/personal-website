@@ -9,17 +9,46 @@
   flex-direction: column;
 }
 
+.intro {
+  display: grid;
+  grid-template-columns: min(30vw, 360px) 1fr;
+  gap: 60px;
+  max-width: 1160px;
+  margin: 0 auto;
+  /* Keeps clear of the social links on the left */
+  padding: 0 80px;
+
+  @media (max-width: 1045px) {
+    gap: 40px;
+  }
+
+  @media (max-width: 700px) {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 0 20px;
+  }
+}
+
+.portrait img {
+  display: block;
+  width: 100%;
+  /* As tall as the text, so both start and end on the same line */
+  height: 100%;
+  object-fit: cover;
+  border-radius: 5px;
+
+  /* The text gets too tall here, so only the tops line up */
+  @media (max-width: 1045px) {
+    height: auto;
+  }
+}
+
 .text {
   color: var(--color-text);
   font-size: 16px;
   line-height: 1.6;
-  max-width: 900px;
-  padding: 0px 80px;
-  margin: 0 auto;
-
-  @media (max-width: 700px) {
-    padding: 0px 20px;
-  }
+  /* Drops the space above the first line and below the last one */
+  text-box: trim-both cap alphabetic;
 
   & span {
     display: block;
