@@ -1,5 +1,7 @@
 import Image from 'next/image';
+import InstagramIcon from 'public/icons/icon-instagram.svg';
 import sunset from 'public/images/gift-sunset.jpg';
+import { INSTAGRAM_URL, INSTAGRAM_USERNAME } from 'lib/contacts';
 import { getGiftTranslations } from 'lib/giftTranslations';
 import { formatDate } from 'utils/formatDate';
 import QrCode from './QrCode';
@@ -51,7 +53,17 @@ const GiftTicket = ({ code, recipient, session, expiresAt, lang }) => {
           </div>
           <div>
             <p className={styles.code}>{code}</p>
-            <p className={styles.author}>{t.author}</p>
+            <p className={styles.author}>
+              {t.role}
+              <br />
+              {t.author}
+            </p>
+            <p className={styles.instagram}>
+              <a href={INSTAGRAM_URL} target="_blank" rel="noopener">
+                <InstagramIcon aria-hidden="true" />
+                {INSTAGRAM_USERNAME}
+              </a>
+            </p>
           </div>
         </div>
       </article>

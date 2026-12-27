@@ -3,6 +3,7 @@ import Container from 'components/container';
 import { GiftTicket } from 'components/gift-ticket';
 import { PageHeader } from 'components/page-header';
 import { Section } from 'components/section';
+import { INSTAGRAM_URL } from 'lib/contacts';
 import { getGift } from 'lib/gifts';
 import { getGiftTranslations } from 'lib/giftTranslations';
 import styles from 'styles/pages/Gift.module.css';
@@ -21,8 +22,6 @@ export const generateMetadata = async ({ searchParams }) => {
     robots: { index: false, follow: false },
   };
 };
-
-const BOOKING_URL = 'https://www.instagram.com/_artemko/';
 
 // In the page rather than a stylesheet, so it only affects this page.
 // The paper has the ticket's proportions, and is grey because the ticket's
@@ -92,7 +91,7 @@ const Gift = async ({ params, searchParams }) => {
               <div className={styles.actions}>
                 <a
                   className={styles.bookButton}
-                  href={BOOKING_URL}
+                  href={INSTAGRAM_URL}
                   target="_blank"
                   rel="noopener"
                 >

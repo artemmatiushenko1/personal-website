@@ -168,7 +168,47 @@
 .author {
   margin-top: 4px;
   font-size: max(11px, 16 * var(--unit));
+  line-height: 1.35;
   white-space: nowrap;
+}
+
+.instagram {
+  margin-top: calc(12 * var(--unit));
+  font-size: max(11px, 16 * var(--unit));
+  line-height: 1.35;
+  white-space: nowrap;
+
+  & a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    color: inherit;
+    text-decoration: none;
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  & svg {
+    flex-shrink: 0;
+    width: 1.1em;
+    height: 1.1em;
+  }
+}
+
+/* Text stops shrinking with the ticket here, so the stub makes room for it */
+@media screen and (min-width: 701px) and (max-width: 920px) {
+  .ticket {
+    --stub: calc(390 * var(--unit));
+  }
+
+  .qr {
+    width: calc(180 * var(--unit));
+    padding: calc(16 * var(--unit));
+  }
 }
 
 /* Upright on phones. Only on screen, so a PDF saved there is still wide */
@@ -259,7 +299,12 @@
     font-size: 18px;
   }
 
-  .author {
+  .author,
+  .instagram {
     font-size: 13px;
+  }
+
+  .instagram {
+    margin-top: 6px;
   }
 }
