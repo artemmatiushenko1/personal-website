@@ -63,10 +63,9 @@
   font-size: 14px;
   white-space: nowrap;
 
-  @media (max-width: 700px) {
-    height: 46px;
-    padding: 0 16px;
-    font-size: 12px;
+  /* Lets three tabs fit on the smallest phones */
+  @media (max-width: 359px) {
+    padding: 0 18px;
   }
 }
 
@@ -81,16 +80,6 @@
 
   [data-active='true'] > & {
     transform: translateX(calc((var(--icon-size) + var(--icon-gap)) / 2));
-  }
-
-  /* Icon above the label, so three tabs fit on a small phone */
-  @media (max-width: 700px) {
-    --icon-size: 18px;
-    --icon-gap: 2px;
-
-    [data-active='true'] > & {
-      transform: translateY(calc((var(--icon-size) + var(--icon-gap)) / 2));
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -115,13 +104,6 @@
     display: block;
     width: 100%;
     height: 100%;
-  }
-
-  @media (max-width: 700px) {
-    top: auto;
-    right: auto;
-    bottom: calc(100% + var(--icon-gap));
-    left: calc(50% - var(--icon-size) / 2);
   }
 }
 
