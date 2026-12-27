@@ -63,7 +63,7 @@ const About = ({ age }) => {
             things in their life and dive into my magic world.
             <br />
             <br />
-            <span>Join me in this incredible journey!✨</span>
+            Join me in this incredible journey!✨
           </motion.p>
         </div>
         <motion.div

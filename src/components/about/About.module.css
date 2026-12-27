@@ -49,11 +49,6 @@
   line-height: 1.6;
   /* Drops the space above the first line and below the last one */
   text-box: trim-both cap alphabetic;
-
-  & span {
-    display: block;
-    text-align: center;
-  }
 }
 
 .exploreButton {
