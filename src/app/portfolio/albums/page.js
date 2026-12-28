@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { PageHeader } from 'components/page-header';
 import { Section } from 'components/section';
 import { getAlbums } from 'lib/albums';
-import { getFirestoreRecords } from 'lib/api';
 import { getCoverTransitionName, getThumbnailUrl } from 'src/utils';
 import styles from 'styles/pages/Portfolio.module.css';
 import { createMetadata } from 'utils/createMetadata';
@@ -17,7 +16,7 @@ export const metadata = createMetadata({
 });
 
 const Albums = async () => {
-  const albums = getAlbums(await getFirestoreRecords('artworks'));
+  const albums = await getAlbums();
 
   return (
     <Section className={styles.section}>

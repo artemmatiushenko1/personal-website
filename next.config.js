@@ -1,5 +1,7 @@
+const { PHASE_DEVELOPMENT_SERVER } = require('next/constants');
+
 /** @type {import('next').NextConfig} */
-module.exports = {
+const nextConfig = {
   reactStrictMode: true,
   // Firestore's gRPC client breaks when bundled into Server Components
   serverExternalPackages: [
@@ -39,3 +41,18 @@ module.exports = {
     },
   },
 };
+
+// Files ending with .dev.js are pages only while developing, so the build
+// leaves out /admin together with everything it imports
+const devConfig = {
+  ...nextConfig,
+  pageExtensions: ['dev.js', 'js'],
+  experimental: {
+    ...nextConfig.experimental,
+    // Photos are uploaded through a Server Action, which allows 1 MB by default
+    serverActions: { bodySizeLimit: '100mb' },
+  },
+};
+
+module.exports = (phase) =>
+  phase === PHASE_DEVELOPMENT_SERVER ? devConfig : nextConfig;

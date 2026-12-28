@@ -1,21 +1,15 @@
-import { getDocs, collection } from '@firebase/firestore';
+import { getDocsFromServer, collection } from '@firebase/firestore';
 import { db } from '../config/firebase';
 
+/**
+ * Errors are not caught, so a failed connection stops the build instead of
+ * publishing an empty portfolio. For the same reason it always asks the
+ * server: `getDocs` returns an empty list when it is offline.
+ */
 export const getFirestoreRecords = async (collectionName) => {
-  try {
-    const querySnapshot = await getDocs(collection(db, collectionName));
-    const records = querySnapshot.docs.map((doc) => {
-      return {
-        ...doc.data(),
-        id: doc.id,
-      };
-    });
+  const { docs } = await getDocsFromServer(collection(db, collectionName));
 
-    return records;
-  } catch (err) {
-    console.error(`Failed to fetch Firestore collection "${collectionName}":`, err.message);
-    return [];
-  }
+  return docs.map((doc) => ({ ...doc.data(), id: doc.id }));
 };
 
 export const sendEmail = async (emailData) => {

@@ -14,6 +14,9 @@ robots.txt
 # production
 /build
 
+# Full access to the database, for /admin only
+firestore-key.json
+
 # misc
 .DS_Store
 .env

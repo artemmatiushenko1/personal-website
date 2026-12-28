@@ -1,8 +1,8 @@
 import { PageHeader } from 'components/page-header';
 import { PhotoGrid } from 'components/photo-grid';
 import { Section } from 'components/section';
-import { getFirestoreRecords } from 'lib/api';
-import { getPhotosSummary, sortByDate } from 'src/utils';
+import { getPhotos } from 'lib/photos';
+import { getPhotosSummary } from 'src/utils';
 import styles from 'styles/pages/Portfolio.module.css';
 import { createMetadata } from 'utils/createMetadata';
 
@@ -17,7 +17,7 @@ export const metadata = createMetadata({
 });
 
 const Portfolio = async () => {
-  const photos = sortByDate(await getFirestoreRecords('artworks'));
+  const photos = await getPhotos();
 
   return (
     <Section className={styles.section}>

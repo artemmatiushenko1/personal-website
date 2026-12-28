@@ -3,8 +3,7 @@ import { BackLink } from 'components/back-link';
 import { PageHeader } from 'components/page-header';
 import { PhotoGrid } from 'components/photo-grid';
 import { Section } from 'components/section';
-import { albumSlugs, getAlbums } from 'lib/albums';
-import { getFirestoreRecords } from 'lib/api';
+import { getAlbums } from 'lib/albums';
 import {
   getCoverTransitionName,
   getImageKitUrl,
@@ -16,11 +15,15 @@ import { createMetadata } from 'utils/createMetadata';
 // Only the albums that exist, so any other address is a 404
 export const dynamicParams = false;
 
-export const generateStaticParams = () => albumSlugs.map((slug) => ({ slug }));
+export const generateStaticParams = async () => {
+  const albums = await getAlbums();
+
+  return albums.map(({ slug }) => ({ slug }));
+};
 
 const getAlbum = async (params) => {
   const { slug } = await params;
-  const albums = getAlbums(await getFirestoreRecords('artworks'));
+  const albums = await getAlbums();
 
   return albums.find((album) => album.slug === slug);
 };
