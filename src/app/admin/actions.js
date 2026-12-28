@@ -3,6 +3,7 @@
 import { refresh } from 'next/cache';
 import { headers } from 'next/headers';
 import * as store from 'lib/adminStore';
+import { clearDevCache } from 'lib/devCache';
 import { deleteFile, findFileId, uploadPhoto } from 'lib/imagekit';
 import { readCameraDetails } from 'lib/readCameraDetails';
 import { isLocalRequest } from './isLocalRequest';
@@ -38,7 +39,8 @@ const requireText = (value, message) => {
 
 /**
  * Errors are returned rather than thrown, so the page can show them.
- * `refresh` makes the page read the database again.
+ * `refresh` renders the page again, with the cache cleared so that it reads the
+ * database.
  */
 const run = async (action) => {
   try {
@@ -53,6 +55,9 @@ const run = async (action) => {
     return { slug: result?.slug };
   } catch (err) {
     return { error: err.message };
+  } finally {
+    // Also after errors, because part of the change may have been saved
+    clearDevCache();
   }
 };
 
