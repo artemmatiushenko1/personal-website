@@ -57,6 +57,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   height: 36px;
   padding: 0 26px;
   border-radius: 999px;
@@ -65,40 +66,14 @@
 
   /* Lets three tabs fit on the smallest phones */
   @media (max-width: 359px) {
-    padding: 0 18px;
-  }
-}
-
-/* The active label steps aside for its icon, in time with the swatch. Both
-   copies of the label move together, so the text lines up under the clip. */
-.label {
-  --icon-size: 16px;
-  --icon-gap: 8px;
-
-  position: relative;
-  transition: transform 0.3s var(--ease-in-out-cubic);
-
-  [data-active='true'] > & {
-    transform: translateX(calc((var(--icon-size) + var(--icon-gap)) / 2));
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
+    padding: 0 14px;
   }
 }
 
 .icon {
-  position: absolute;
-  top: calc(50% - var(--icon-size) / 2);
-  right: calc(100% + var(--icon-gap));
-  width: var(--icon-size);
-  height: var(--icon-size);
-  opacity: 0;
-  transition: opacity 0.2s ease;
-
-  [data-active='true'] & {
-    opacity: 1;
-  }
+  flex: none;
+  width: 16px;
+  height: 16px;
 
   & svg {
     display: block;

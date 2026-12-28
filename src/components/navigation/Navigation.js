@@ -2,13 +2,13 @@ import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { useAnimation, useReducedMotion } from 'motion/react';
 import NavLink from 'components/nav-link/NavLink';
-import { GalleryIcon, HomeIcon, LinkIcon } from 'components/animated-icons';
+import { HomeIcon } from 'components/animated-icons';
 import styles from './Navigation.module.css';
 
 const routes = [
   { path: '/', name: 'Home', Icon: HomeIcon },
-  { path: '/portfolio', name: 'Portfolio', Icon: GalleryIcon },
-  { path: '/links', name: 'Links', Icon: LinkIcon },
+  { path: '/portfolio', name: 'Portfolio' },
+  { path: '/links', name: 'Links' },
 ];
 
 // Albums live under /portfolio, so they keep its tab active
@@ -35,7 +35,6 @@ const Navigation = () => {
     setSwatchIndex(activeIndex);
   }
 
-  // One control for every icon, because only the active tab's icon is visible
   const iconControls = useAnimation();
   const reducedMotion = useReducedMotion();
 
@@ -55,19 +54,25 @@ const Navigation = () => {
           style={{ '--tab-count': routes.length, '--tab-index': swatchIndex }}
         >
           <ul className={styles.list}>
-            {routes.map(({ path, name }) => (
+            {routes.map(({ path, name, Icon }) => (
               <li key={path}>
                 <NavLink
                   href={path}
                   className={styles.tab}
-                  data-active={isActive(path)}
-                  onPointerEnter={() => isActive(path) && playIcon()}
+                  onPointerEnter={() => Icon && isActive(path) && playIcon()}
                   onNavigate={() => {
                     setSelectedPage(path);
-                    playIcon();
+                    if (Icon) {
+                      playIcon();
+                    }
                   }}
                 >
-                  <span className={styles.label}>{name}</span>
+                  {Icon && (
+                    <span className={styles.icon}>
+                      <Icon />
+                    </span>
+                  )}
+                  {name}
                 </NavLink>
               </li>
             ))}
@@ -81,17 +86,13 @@ const Navigation = () => {
             aria-hidden="true"
           >
             {routes.map(({ path, name, Icon }) => (
-              <span
-                key={path}
-                className={styles.tab}
-                data-active={isActive(path)}
-              >
-                <span className={styles.label}>
+              <span key={path} className={styles.tab}>
+                {Icon && (
                   <span className={styles.icon}>
                     <Icon controls={iconControls} />
                   </span>
-                  {name}
-                </span>
+                )}
+                {name}
               </span>
             ))}
           </div>
