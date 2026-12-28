@@ -1,39 +1,41 @@
 import { cx } from 'utils/cx';
 import { IconButton } from 'components/icon-button';
-import TwitterIcon from 'public/icons/icon-twitter.svg';
-import InstagramIcon from 'public/icons/icon-instagram.svg';
-import TikTokIcon from 'public/icons/icon-tiktok.svg';
-import YouTubeIcon from 'public/icons/icon-youtube.svg';
+import {
+  InstagramIcon,
+  TikTokIcon,
+  TwitterIcon,
+  YouTubeIcon,
+} from 'components/animated-icons';
 import styles from './Socials.module.css';
 
 const LINKS = [
   {
     name: 'Twitter',
     link: 'https://twitter.com/_artemko',
-    icon: <TwitterIcon alt="twitter" />,
+    Icon: TwitterIcon,
   },
   {
     name: 'Instagram',
     link: 'https://www.instagram.com/_artemko/',
-    icon: <InstagramIcon />,
+    Icon: InstagramIcon,
   },
   {
     name: 'TikTok',
     link: 'https://www.tiktok.com/@_artemko',
-    icon: <TikTokIcon />,
+    Icon: TikTokIcon,
   },
   {
     name: 'YouTube',
     link: 'https://www.youtube.com/channel/UC0m6XuM0ZWwCA_mFeD2zSKA',
-    icon: <YouTubeIcon />,
+    Icon: YouTubeIcon,
   },
 ];
 
 const Socials = ({ hidden }) => {
   return (
     <div className={cx(styles.wrapper, hidden && styles.hidden)}>
-      {LINKS.map(({ icon, link, name }) => (
-        <IconButton href={link} icon={icon} key={name} title={name} />
+      {LINKS.map(({ Icon, link, name }) => (
+        <IconButton href={link} Icon={Icon} key={name} title={name} />
       ))}
     </div>
   );
