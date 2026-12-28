@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
 import { easeIosCss } from 'styles/animations/easings';
+import { formatCameraDetails } from 'utils/formatCameraDetails';
 import { formatDate } from 'utils/formatDate';
 import { getImageKitUrl } from 'utils/getImageKitUrl';
 import Slide from './Slide';
@@ -276,7 +277,7 @@ const PhotoViewer = ({ photos, initialIndex, getTile, onClosed }) => {
     }
   };
 
-  const { name, createdAt } = photos[index];
+  const { name, createdAt, cameraDetails } = photos[index];
 
   return (
     <dialog
@@ -359,6 +360,14 @@ const PhotoViewer = ({ photos, initialIndex, getTile, onClosed }) => {
           <path d="m9 18 6-6-6-6" />
         </svg>
       </button>
+
+      {cameraDetails && (
+        <p className={styles.details}>
+          {formatCameraDetails(cameraDetails).map((line) => (
+            <span key={line}>{line}</span>
+          ))}
+        </p>
+      )}
 
       {/* The arrow keys do the same, so the strip stays out of the tab order */}
       <div ref={stripRef} className={styles.strip}>

@@ -7,3 +7,4 @@ export * from './formatDate';
 export * from './getPhotosSummary';
 export * from './getThumbnailUrl';
 export * from './getCoverTransitionName';
+export * from './formatCameraDetails';

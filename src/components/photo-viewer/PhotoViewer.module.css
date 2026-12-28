@@ -1,4 +1,6 @@
 .viewer {
+  --strip-bottom: max(24px, env(safe-area-inset-bottom));
+
   position: fixed;
   inset: 0;
   width: 100%;
@@ -51,7 +53,7 @@
 .slide {
   flex: 0 0 100%;
   height: 100%;
-  padding: 72px 0 100px;
+  padding: 72px 0 calc(var(--strip-bottom) + 92px);
   scroll-snap-align: center;
   scroll-snap-stop: always;
 }
@@ -80,6 +82,7 @@
 .header,
 .previous,
 .next,
+.details,
 .strip {
   opacity: 0;
   visibility: hidden;
@@ -171,9 +174,27 @@
   right: 10px;
 }
 
+/* Between the photo and the strip, which is 46px high */
+.details {
+  position: absolute;
+  inset: auto 0 calc(var(--strip-bottom) + 46px + 6px);
+  padding: 0 16px;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+
+  & span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
 .strip {
   position: absolute;
-  inset: auto 0 max(24px, env(safe-area-inset-bottom));
+  inset: auto 0 var(--strip-bottom);
   display: flex;
   gap: 2px;
   padding: 0 50%;

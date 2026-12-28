@@ -4,6 +4,7 @@ import { refresh } from 'next/cache';
 import { headers } from 'next/headers';
 import * as store from 'lib/adminStore';
 import { uploadPhoto } from 'lib/imagekit';
+import { readCameraDetails } from 'lib/readCameraDetails';
 import { isLocalRequest } from './isLocalRequest';
 
 const toSlug = (text) =>
@@ -107,6 +108,10 @@ export const addPhoto = async (slug, formData) =>
       'photo',
       photos.map((photo) => photo.id)
     );
+    // From the original, because the uploaded file has no metadata
+    const cameraDetails = await readCameraDetails(
+      Buffer.from(await file.arrayBuffer())
+    );
     const imgUrl = await uploadPhoto(file, id);
 
     const createdAt = date.toISOString();
@@ -115,6 +120,7 @@ export const addPhoto = async (slug, formData) =>
       year: createdAt.slice(0, 4),
       createdAt,
       imgUrl,
+      ...(cameraDetails && { cameraDetails }),
     });
   });
 

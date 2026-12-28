@@ -36,6 +36,7 @@
   },
   "devDependencies": {
     "@svgr/webpack": "^8.1.0",
+    "exif-reader": "^2.0.3",
     "firebase-admin": "^14.7.0",
     "next-sitemap": "^4.2.3"
   }
