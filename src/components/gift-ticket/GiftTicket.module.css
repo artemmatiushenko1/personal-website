@@ -1,11 +1,16 @@
 .wrapper {
   container-type: inline-size;
-  /* On the wrapper, because the ticket's mask would cut its own shadow off */
+}
+
+.tilt {
+  /* Not on the ticket, because the ticket's mask would cut its own shadow off */
   filter: drop-shadow(0 10px 24px rgb(0 0 0 / 0.14));
 
   @media print {
     /* A filter would turn the whole ticket into a blurry image in the PDF */
     filter: none;
+    /* The PDF must be flat even if the ticket is tilted when it is saved */
+    transform: none !important;
   }
 }
 
@@ -196,6 +201,25 @@
     flex-shrink: 0;
     width: 1.1em;
     height: 1.1em;
+  }
+}
+
+/* Light that follows the cursor */
+.shine {
+  position: absolute;
+  inset: -100%;
+  /* The edges are darker, because white light can't be seen on white paper */
+  background: radial-gradient(
+    circle,
+    rgb(255 255 255 / 0.4),
+    rgb(255 255 255 / 0) 28cqw,
+    rgb(0 0 0 / 0) 28cqw,
+    rgb(0 0 0 / 0.1) 80cqw
+  );
+  pointer-events: none;
+
+  @media print {
+    display: none;
   }
 }
 
