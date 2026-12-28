@@ -53,7 +53,7 @@ const AlbumEditor = ({ slug, name, coverId, photos, canUpload }) => {
   const onDeletePhoto = (photo) => {
     if (
       window.confirm(
-        `Delete “${photo.name}” from the whole portfolio? This cannot be undone, but the file stays in ImageKit.`
+        `Delete “${photo.name}” from the whole portfolio and ImageKit? This cannot be undone.`
       )
     ) {
       run(() => deletePhoto(photo.id));

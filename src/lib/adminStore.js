@@ -66,6 +66,24 @@ export const addPhotoToAlbum = (slug, id, photo) =>
     });
   });
 
+export const readPhoto = async (id) => {
+  const photo = await photosRef().doc(id).get();
+  if (!photo.exists) {
+    throw new Error('This photo no longer exists');
+  }
+
+  return photo.data();
+};
+
+export const isFileUsed = async (imgUrl) => {
+  const photos = await photosRef()
+    .where('imgUrl', '==', imgUrl)
+    .limit(1)
+    .get();
+
+  return !photos.empty;
+};
+
 /** Deletes a photo and takes it out of every album */
 export const deletePhoto = (id) =>
   getAdminDb().runTransaction(async (transaction) => {

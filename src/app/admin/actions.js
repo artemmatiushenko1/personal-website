@@ -3,7 +3,7 @@
 import { refresh } from 'next/cache';
 import { headers } from 'next/headers';
 import * as store from 'lib/adminStore';
-import { uploadPhoto } from 'lib/imagekit';
+import { deleteFile, findFileId, uploadPhoto } from 'lib/imagekit';
 import { readCameraDetails } from 'lib/readCameraDetails';
 import { isLocalRequest } from './isLocalRequest';
 
@@ -112,7 +112,7 @@ export const addPhoto = async (slug, formData) =>
     const cameraDetails = await readCameraDetails(
       Buffer.from(await file.arrayBuffer())
     );
-    const imgUrl = await uploadPhoto(file, id);
+    const { imgUrl, fileId } = await uploadPhoto(file, id);
 
     const createdAt = date.toISOString();
     await store.addPhotoToAlbum(slug, id, {
@@ -120,9 +120,36 @@ export const addPhoto = async (slug, formData) =>
       year: createdAt.slice(0, 4),
       createdAt,
       imgUrl,
+      fileId,
       ...(cameraDetails && { cameraDetails }),
     });
   });
 
-// The file itself stays in ImageKit
-export const deletePhoto = async (id) => run(() => store.deletePhoto(id));
+/**
+ * Deletes a photo and its file in ImageKit. The file goes last, because it
+ * can't be restored: if the database fails, the photo is still complete.
+ */
+export const deletePhoto = async (id) =>
+  run(async () => {
+    const photo = await store.readPhoto(id);
+    // Also shows that ImageKit can be reached before anything is deleted
+    const fileId = photo.fileId ?? (await findFileId(photo.imgUrl));
+
+    await store.deletePhoto(id);
+    // The photo is gone from here on, even if deleting the file fails
+    refresh();
+
+    if (!fileId) {
+      return;
+    }
+
+    try {
+      if (!(await store.isFileUsed(photo.imgUrl))) {
+        await deleteFile(fileId);
+      }
+    } catch (err) {
+      throw new Error(
+        `The photo was deleted, but its file is still in ImageKit. ${err.message}`
+      );
+    }
+  });
