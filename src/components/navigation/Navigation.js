@@ -48,11 +48,7 @@ const Navigation = () => {
   const isActive = (path) => matchesRoute(selectedPage, path);
 
   return (
-    // Inline, because CSS modules would rename it. Used in globals.css
-    <header
-      className={styles.header}
-      style={{ viewTransitionName: 'navigation' }}
-    >
+    <header className={styles.header}>
       <nav className={styles.nav}>
         <div
           className={styles.tabs}

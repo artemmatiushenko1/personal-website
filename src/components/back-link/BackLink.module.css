@@ -4,13 +4,13 @@
   gap: 6px;
   height: 44px;
   padding-right: 12px;
-  color: var(--color-text);
+  color: inherit;
   font-size: 15px;
   text-decoration: none;
 
-  /* Lines up with the page title */
-  @media (max-width: 700px) {
-    padding-left: 6px;
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 1px;
   }
 }
 

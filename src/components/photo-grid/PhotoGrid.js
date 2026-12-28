@@ -1,15 +1,11 @@
 'use client';
 
-import { useCallback, useRef, useState, ViewTransition } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { PhotoViewer } from 'components/photo-viewer';
 import { getThumbnailUrl } from 'utils/getThumbnailUrl';
 import styles from './PhotoGrid.module.css';
 
-/**
- * @param coverId - the photo that the album cover turns into, if any
- * @param coverTransitionName - the name it shares with that cover
- */
-const PhotoGrid = ({ photos, coverId, coverTransitionName }) => {
+const PhotoGrid = ({ photos }) => {
   const [openIndex, setOpenIndex] = useState(null);
   const tilesRef = useRef([]);
 
@@ -19,47 +15,25 @@ const PhotoGrid = ({ photos, coverId, coverTransitionName }) => {
   return (
     <>
       <div className={styles.grid}>
-        {photos.map(({ id, name, imgUrl }, i) => {
-          const isCover = id === coverId;
-          const tile = (
-            <button
-              key={id}
-              ref={(element) => {
-                tilesRef.current[i] = element;
-              }}
-              type="button"
-              className={styles.tile}
-              onClick={() => setOpenIndex(i)}
-            >
-              {/* The cover uses the exact file of the albums page, so it is
-                  already loaded when it lands here */}
-              <img
-                src={getThumbnailUrl(imgUrl)}
-                srcSet={
-                  isCover
-                    ? undefined
-                    : `${getThumbnailUrl(imgUrl, 400)} 400w, ${getThumbnailUrl(imgUrl)} 800w`
-                }
-                sizes="(max-width: 700px) 33vw, (max-width: 1045px) 25vw, 20vw"
-                alt={name}
-                loading={isCover ? 'eager' : 'lazy'}
-              />
-            </button>
-          );
-
-          return isCover ? (
-            <ViewTransition
-              key={id}
-              name={coverTransitionName}
-              share="album-cover"
-              default="none"
-            >
-              {tile}
-            </ViewTransition>
-          ) : (
-            tile
-          );
-        })}
+        {photos.map(({ id, name, imgUrl }, i) => (
+          <button
+            key={id}
+            ref={(tile) => {
+              tilesRef.current[i] = tile;
+            }}
+            type="button"
+            className={styles.tile}
+            onClick={() => setOpenIndex(i)}
+          >
+            <img
+              src={getThumbnailUrl(imgUrl)}
+              srcSet={`${getThumbnailUrl(imgUrl, 400)} 400w, ${getThumbnailUrl(imgUrl)} 800w`}
+              sizes="(max-width: 700px) 33vw, (max-width: 1045px) 25vw, 20vw"
+              alt={name}
+              loading="lazy"
+            />
+          </button>
+        ))}
       </div>
       {openIndex !== null && (
         <PhotoViewer

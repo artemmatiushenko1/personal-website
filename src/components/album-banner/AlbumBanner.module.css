@@ -1,0 +1,89 @@
+.banner {
+  position: relative;
+  /* The moving cover passes over the photos below */
+  z-index: 1;
+  height: clamp(360px, 72svh, 860px);
+  /* The same gap as between the photos below */
+  margin-bottom: 2px;
+
+  @media (max-width: 700px) {
+    height: clamp(360px, 62svh, 720px);
+  }
+}
+
+/* Cropped with clip-path instead of overflow, so AlbumDialog can animate it */
+.cover {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0);
+  container-type: size;
+}
+
+/* Most covers are tall, and what matters in them is usually above the middle */
+.photo {
+  --position: 45%;
+
+  position: absolute;
+  inset: 0;
+
+  & img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center var(--position);
+    transition: opacity 0.3s ease;
+
+    &[data-hidden='true'] {
+      opacity: 0;
+    }
+  }
+
+  /* The same picture, with the parts outside the banner kept. AlbumDialog sets
+     this once it knows the shape of the photo. */
+  &[data-whole='true'] {
+    --width: max(100cqw, 100cqh * var(--ratio));
+    --height: calc(var(--width) / var(--ratio));
+
+    inset: calc((100cqh - var(--height)) * 0.45) auto auto
+      calc((100cqw - var(--width)) / 2);
+    width: var(--width);
+    height: var(--height);
+  }
+}
+
+.info {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 0 20px 20px;
+  /* Keeps the text readable on bright photos */
+  background: linear-gradient(to top, rgb(0 0 0 / 0.65), transparent 70%);
+  color: var(--color-text-on-photo);
+
+  @media (max-width: 700px) {
+    padding: 0 16px 16px;
+  }
+}
+
+.title {
+  font-size: 44px;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+
+  @media (max-width: 700px) {
+    font-size: 36px;
+  }
+}
+
+.summary {
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.4;
+}

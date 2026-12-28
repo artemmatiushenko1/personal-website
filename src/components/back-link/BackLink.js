@@ -5,7 +5,7 @@ import { useAnimation, useReducedMotion } from 'motion/react';
 import { ArrowLeftIcon } from 'components/animated-icons';
 import styles from './BackLink.module.css';
 
-const BackLink = ({ href, children }) => {
+const BackLink = ({ href, children, onNavigate }) => {
   const iconControls = useAnimation();
   const reducedMotion = useReducedMotion();
 
@@ -13,6 +13,7 @@ const BackLink = ({ href, children }) => {
     <Link
       href={href}
       className={styles.link}
+      onNavigate={onNavigate}
       onPointerEnter={() => {
         if (!reducedMotion) {
           iconControls.start('animate');

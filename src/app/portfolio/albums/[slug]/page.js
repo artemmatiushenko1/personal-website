@@ -1,15 +1,9 @@
 import { notFound } from 'next/navigation';
-import { BackLink } from 'components/back-link';
-import { PageHeader } from 'components/page-header';
+import { AlbumBanner } from 'components/album-banner';
 import { PhotoGrid } from 'components/photo-grid';
 import { Section } from 'components/section';
 import { getAlbums } from 'lib/albums';
-import {
-  getCoverTransitionName,
-  getImageKitUrl,
-  getPhotosSummary,
-} from 'src/utils';
-import styles from 'styles/pages/Portfolio.module.css';
+import { getImageKitUrl } from 'src/utils';
 import { createMetadata } from 'utils/createMetadata';
 
 // Only the albums that exist, so any other address is a 404
@@ -50,19 +44,9 @@ const Album = async ({ params }) => {
   }
 
   return (
-    <Section className={styles.section}>
-      <div className={styles.header}>
-        <BackLink href={`/portfolio/albums#${album.slug}`}>Albums</BackLink>
-        <PageHeader
-          title={album.name}
-          description={getPhotosSummary(album.photos)}
-        />
-      </div>
-      <PhotoGrid
-        photos={album.photos}
-        coverId={album.cover.id}
-        coverTransitionName={getCoverTransitionName(album.slug)}
-      />
+    <Section>
+      <AlbumBanner album={album} />
+      <PhotoGrid photos={album.photos} />
     </Section>
   );
 };

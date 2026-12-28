@@ -104,36 +104,3 @@
     background-color: var(--color-selection);
   }
 }
-
-/* View transitions: an album cover moves to its place in the album's grid */
-::view-transition {
-  /* Keeps the page clickable while the cover moves */
-  pointer-events: none;
-}
-
-::view-transition-group(.album-cover) {
-  z-index: 1;
-  animation-duration: 0.45s;
-  animation-timing-function: var(--ease-ios);
-
-  @media (prefers-reduced-motion: reduce) {
-    animation-duration: 0s;
-  }
-}
-
-/* The floating bars stay still, above the moving cover */
-::view-transition-group(navigation),
-::view-transition-group(portfolio-bar) {
-  z-index: 2;
-  animation: none;
-}
-
-::view-transition-old(navigation),
-::view-transition-old(portfolio-bar) {
-  display: none;
-}
-
-::view-transition-new(navigation),
-::view-transition-new(portfolio-bar) {
-  animation: none;
-}

@@ -17,11 +17,7 @@ const PortfolioShell = ({ children }) => {
   return (
     <div data-whole-photos={showWhole}>
       {children}
-      {/* Inline, because CSS modules would rename it. Used in globals.css */}
-      <div
-        className={styles.bar}
-        style={{ viewTransitionName: 'portfolio-bar' }}
-      >
+      <div className={styles.bar}>
         <nav
           className={styles.tabs}
           aria-label="Portfolio"
