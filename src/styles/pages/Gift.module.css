@@ -32,7 +32,19 @@
   }
 }
 
+/* Centers the certificate between the navigation and the footer */
+.centered {
+  @media screen and (min-width: 701px) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* 96px is the footer */
+    min-height: calc(100dvh - 96px);
+  }
+}
+
 .container {
+  width: 100%;
   /* The ticket shrinks on short screens, so the page fits without scrolling.
    * 420px is everything but the ticket, and 2.52 is the ticket's proportions */
   max-width: clamp(740px, (100svh - 420px) * 2.52, 1000px);

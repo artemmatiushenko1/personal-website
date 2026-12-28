@@ -6,7 +6,7 @@
 
   /* The extra space at the bottom keeps the text above the scroll-top button */
   @media (max-width: 700px) {
-    padding: 40px 20px 90px;
+    padding: 40px 20px 72px;
   }
 
   /* Keeps the text above the portfolio's tab bar */

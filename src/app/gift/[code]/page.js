@@ -7,6 +7,7 @@ import { INSTAGRAM_URL } from 'lib/contacts';
 import { getGift } from 'lib/gifts';
 import { getGiftTranslations } from 'lib/giftTranslations';
 import styles from 'styles/pages/Gift.module.css';
+import { cx } from 'utils/cx';
 import { formatDate } from 'utils/formatDate';
 import SavePdfButton from './SavePdfButton';
 
@@ -60,7 +61,7 @@ const Gift = async ({ params, searchParams }) => {
   }
 
   return (
-    <Section className={styles.section} lang={t.lang}>
+    <Section className={cx(styles.section, styles.centered)} lang={t.lang}>
       <style>{PRINT_STYLES}</style>
       <Container className={styles.container}>
         <div className={styles.screenOnly}>
